@@ -17,7 +17,7 @@ To understand WIki editing
 
 -Wiki Sites are websites that allow editing, viewing, and creating from a browser such as Wikipedia<br>
 
-;Commands
+====Basic text formatting====
 
 *Putting two apostrophes'' '' around text emphasizes it like
  '' this ''
@@ -80,6 +80,17 @@ while editing the page.
 <!-- Note to editors: Be kind! -->
 
 * All the allowed HTML tags can be found here [[https://meta.wikimedia.org/wiki/Help:HTML_in_wikitext]]
+
+
+
+==== Links ====
+
+ Links can be shown as [[http://steipe.biochemistry.utoronto.ca/abc/index.php/Sandbox]] and formate it as so 
+ ''[[http://steipe.biochemistry.utoronto.ca/abc/index.php/Sandbox]]''
+Links can be shown as [[http://steipe.biochemistry.utoronto.ca/abc/index.php/Sandbox]]
+''[[http://steipe.biochemistry.utoronto.ca/abc/index.php/Sandbox]]''
+
+
 == Conclusion and outlook ==
 *
 == Notes and References ==

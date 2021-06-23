@@ -1,4 +1,5 @@
-Links to all of the lessons in order
+__TOC__
+==Links to all of the lessons in order==
 
 - [ ] 1)	http://steipe.biochemistry.utoronto.ca/abc/images/a/ae/ABC-units_map.svg
 
@@ -230,5 +231,34 @@ Links to all of the lessons in order
 - [ ] 114)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-SX-Homology_modelling
 
 - [ ] 115)	http://steipe.biochemistry.utoronto.ca/abc/index.php/ABC-INT-Homology_modelling
+
+
+
+==Template==
+
+
+ __TOC__
+ #
+ == Wiki Editing==
+ === Objective ===
+ to
+ == Progress ==
+ #
+ === General Notes ===
+ ;Notes From <ref>Boris Steipe Wiki editing
+  http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Wiki_editing </ref>
+ #
+ #
+ #
+ ====Basic text formatting====
+ #
+ #
+ #
+ == Conclusion and outlook ==
+ *
+ *
+ *
+ == Notes and References ==
+ <references /> 
 
 

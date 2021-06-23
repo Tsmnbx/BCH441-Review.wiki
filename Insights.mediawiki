@@ -1,0 +1,43 @@
+__TOC__
+
+== Insights! ==
+
+;Objective
+Learn the importance of creating insights page and what such a page hopes to accomplish. 
+
+<div class="time-estimate">
+Time estimated: 1 h; taken  0.25 h; date started: 2019-10-09; date completed: 2019-10-09
+</div>
+
+===Notes===
+
+Insights from <ref>insights!
+ http://steipe.biochemistry.utoronto.ca/abc/index.php/ABC-Insights </ref>
+
+Insights help you ask yourself the importance of what you just did. When studying the bible for example you may think of an application of what you just read.
+
+Insights help maintain a big picture of the effort you put in to understand its true value.
+
+An example:
+
+ Big whirls have little whirls
+ that feed on their velocity,
+ and little whirls have lesser whirls
+ and so on to viscosity.
+[[Lewis Fry Richardson | https://en.wikipedia.org/wiki/Lewis_Fry_Richardson#Personal_life]]
+
+
+
+===Progress===
+
+The creation of my Insights! page was successful [http://steipe.biochemistry.utoronto.ca/abc/students/index.php/User:Joshua_Efe/BCH441-insights!]
+
+=== Conclusion and outlook===
+
+The idea of an insights page is very interesting. throughout my academic career, whether it was in high school or university, we often do tasks or follow instructions and get lost in the process. We study for examples and assignments and often forget what the knowledge we are obtaining really means. The Insights is designed to have entires that will throughout this course hopefully remind us what the things we are learning mean in the larger picture. This is something I think I may take with me in other courses as I think it really does help improve the quality of learning.
+
+
+== Notes and References ==
+<references /> 
+
+

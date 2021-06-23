@@ -1,0 +1,76 @@
+== 1.1 Plagrism and Acedmic Integrity ==
+
+;Objective
+: To understand Wiki Editing
+
+
+===Progress===
+
+'''Notes'''
+<ref>Steipe (2017).Your Course Journal Wikitext markup retrieved from http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Journal#Cross_references </ref>
+
+
+'''How to reference'''
+
+
+
+-Use APA formatting 
+
+
+''' When and what to reference'''
+
+
+
+'''Task'''
+
+
+
+''Reference Models''
+
+* Reference to a procedure cited from a methods section
+
+APA format [https://content-library-utoronto-ca.myaccess.library.utoronto.ca/uoft/apa/style_reference_6th_ed.pdf APA guidebook] 
+
+Example:  Adult specimens of animals in the 'Bassaricyon' genus were defined as bearing skulls with fully erupted dentition ( Helgen etc al., 2013)
+
+Helen, K.H., Pinto, C.P., Kays, R.K., Helgen, L.H., Tsuchiya, M.T., . . . Maldonado, J.M. (2013) Taxonomic revision of the olingos (Bassaricyon), with description of a new species, the Olinguito. Zookeys, 324, 1-83.Retrieved from https://zookeys.pensoft.net/articles.php?id=3550 
+
+
+* Reference to code found in a StackOverflow article 
+
+The citation would be in the code itself 
+and the reference must have a link to the original post and the authors name
+
+<source lang="R">
+fac <- function(n) {
+  ifelse(n == 1, 1, {message(paste(n-1, collapse = ",")); 
+                     stopifnot(n > 0); n * fac(n-1)})
+}
+
+# (Roland 2015)
+</source>
+
+
+[https://stackoverflow.com/questions/30349267/combining-vectorization-and-recursion-in-r Roland]
+
+* Reference from Work in a classmates Journal Entry
+
+
+=== Conclusion and outlook===
+
+
+
+==Notes and References==
+<references /> 
+
+
+{{Vspace}}
+
+
+
+----
+
+
+
+<!-- END -->
+

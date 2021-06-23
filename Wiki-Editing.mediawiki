@@ -43,9 +43,9 @@ As shown here:
 
 *You Can also use HTML tags
 
- Text in a <tt>typewriter font</tt>.
- Font is generally used for
- <code>computer code</code>.
+  *Text in a <tt>typewriter font</tt>.
+  Font is generally used for
+  <code>computer code</code>.
 
 ;Result
 Text in a <tt>typewriter font</tt>.
@@ -123,12 +123,78 @@ Or you can generate a footnote-like link:
  keep in mind 
  internal links (using [[...]] tags to link to pages on this Wiki) are separated from linked text with a pipe character: 
  [[URL|text]].
- External links (using [...] tags to link to pages elsewhere on the Internet) are separated from linked text with a space 
+ External links (using [...] tags to link to pages elsewhere on the Internet) are separated from the linked text with space 
  character: [URL text].
+
+==== Special markup on this Wiki ====
+
+ *template code {{Vspace}} will insert a two-line high space seems to cause errors on git hub though
+
+ *<ref> ... <\ref> tags will create a footnote reference and display the text wherever you place a <references /> tag on the page
+
+Pubmed Articles and abstracts 
+
+ {{#pmid:15289071}} doesn't seem to work on github
+
+Math markup 
+ <math>H = - \sum_{i=0}^n p_i \log_{2} p_i</math
+
+<math>H = - \sum_{i=0}^n p_i \log_{2} p_i</math
+
+
+;ToDo items:
+
+ <div class="ToDo">
+ ToDo:
+ * This ...
+ * and that.
+ </div>
+
+;Result
+
+<div class="ToDo">
+ToDo:
+* This ...
+* and that.
+</div>
+
+;This
+ <div class="note">
+ Note: take special care to ...
+ </div>
+
+<div class="note">
+Note: take special care to ...
+
+</div>
+
+
+;Collapsible elements
+
+ <div class="mw-collapsible mw-collapsed" data-expandtext="Expand" data-collapsetext="Collapse" style="width:50%; ">
+ Visible text  ...
+ <div class="mw-collapsible-content" style="padding:10px;">
+ * Collapsed text 1
+ * Collapsed text 2
+ * Collapsed text 3
+ </div>
+ </div>
+
+
+<div class="mw-collapsible mw-collapsed" data-expandtext="Expand" data-collapsetext="Collapse" style="width:50%; ">
+Visible text  ...
+<div class="mw-collapsible-content" style="padding:10px;">
+* Collapsed text 1
+* Collapsed text 2
+* Collapsed text 3
+</div>
+</div>
 
 
 
 == Conclusion and outlook ==
+
+*This was a useful review of MEdia WIki and a good insight as to what doesn't work and what does work on githubs version
 
 == Notes and References ==
 <references /> 

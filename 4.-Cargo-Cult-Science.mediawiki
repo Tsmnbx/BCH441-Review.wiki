@@ -1,0 +1,23 @@
+__TOC__
+#
+== Wiki Editing==
+=== Objective ===
+To Understand the Cargo Cult Metaphor
+== Progress ==
+#
+=== General Notes ===
+;Notes From <ref>Boris Steipe Wiki editing
+http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Cargo_Cult </ref>
+#
+#
+#
+====Basic text formatting====
+#
+#
+#
+== Conclusion and outlook ==
+*
+*
+*
+== Notes and References ==
+<references /> 

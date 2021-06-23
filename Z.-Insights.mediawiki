@@ -1,0 +1,14 @@
+__TOC__
+
+=Learning Curve=
+In the R learning unit we go through the basics of the R language. R similar to python is fairly straightforward, not need to worry about more complicated ideas. It’s fairly strait-forward to do most things required to make things work. Tools that are more specialized to do specific work and work in a particular area its is often beneficial for a reduced learning curve so that learning the tool is worth the output you are able to get from it.
+
+; If you know nothing about playing the guitar, you can create something that sounds relatively musical simply by playing around. A 12-year-old human child could create a pretty nice beat without any knowledge of technique, music theory or really anything about a guitar. After learning a few chords you can start doing quite a bit. HOWEVER, the same could not be said about the violin. If you don’t know anything about the violin or how to play it, it often sounds choppy at best and like nails on a-chalkboard at worst. You need to learn a lot about bow technique how to position the instrument in order for it to start sounding melodious. Quite a few skills have to be learned before you start sounding good.In a similar fashion you can do quite a lot without knowing to much about R.There are many skills or tools that require a lot of learning before you can actually create something meaningful. created graphs and tables in R is quite straight forward, creating graphs and tables in Python takes a bit more learning and creating a graph in Assembly would be a disaster! R appears to be a specialized tool created from C, Fortran, and R itself. Thus because the learning curve is so low it enables R to be a very powerful statistics tool very quickly. Designing specialized tools that are good at a very specific thing seems to best be practiced when the tool is very simple. Thus instead of having to become a master at R syntax and the intricacies of its use one can learn the required tools for its execution and create good and meaningful results quite quickly.
+11-24-2019
+
+
+=Understanding our Problems=
+In one of the units we learned how to create what is known as a reproducible problem. Often when coding we run into issue or errors and we don’t know why things aren’t working. To have others help us in our time of need they need to know what the problem is and what conditions created the problem.
+
+;The process of creating a reproducible problem allows one to have to fundamentally understand what the problem is with the code itself.
+12–3-2019

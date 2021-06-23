@@ -1,76 +1,86 @@
-== 1.1 Plagrism and Acedmic Integrity ==
+__TOC__
 
-;Objective
-: To understand Wiki Editing
+== Wiki Editing==
+=== Objective ===
+To understand WIki editing
+== Progress ==
 
-
-===Progress===
-
-'''Notes'''
-<ref>Steipe (2017).Your Course Journal Wikitext markup retrieved from http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Journal#Cross_references </ref>
-
-
-'''How to reference'''
+=== General Notes ===
+;Notes From <ref>Boris Steipe Wiki editing
+ http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Wiki_editing </ref>
 
 
-
--Use APA formatting 
-
-
-''' When and what to reference'''
+-Wiki editing is a great way of providing a constant update of the information<br>
 
 
+-The most notable is MediaWiki a set of PHP scripts which was developed by the Wikimedia foundation<br>
 
-'''Task'''
+-Wiki Sites are websites that allow editing, viewing, and creating from a browser such as Wikipedia<br>
+
+;Commands
+
+*Putting two apostrophes'' '' around text emphasizes it like
+ '' this ''
+'' this ''
+*Empty lines start new paragraphs
+*br creates breaks without a new paragraph
+
+*Putting a space in front of text makes monospace text like so:
+ monospace
+
+* special characters
+
+ * bulleted list
+ # numbered list
+ ; term
+ : and definition
+
+As shown here:
+* bulleted list
+# numbered list
+; term
+: and definition
+
+*You Can also use HTML tags
+
+ Text in a <tt>typewriter font</tt>.
+ Font is generally used for
+ <code>computer code</code>.
+
+;Result
+Text in a <tt>typewriter font</tt>.
+Font is generally used for
+<code>computer code</code>.
 
 
+<------->
+ <strike>Strike out</strike> 
+<strike>Strike out</strike>
+ <u>underline</u> text 
+<u>underline</u> text
+ write <span style="font-variant:small-caps"> in small caps</span> 
+write <span style="font-variant:small-caps"> in small caps</span>
+ <span style="background-color: #FFFFAA;">highlight</span>
+<span style="background-color: #FFFFAA;">highlight</span>
+ <span style="color: #DD0000;"> color</span> Don't work on github
+<span style="color: #DD0000;"> color</span> 
 
-''Reference Models''
+ Superscripts and subscripts:
+ x<sup>2</sup>, x<sub>2</sub>
 
-* Reference to a procedure cited from a methods section
+Superscripts and subscripts:
+x<sup>2</sup>, x<sub>2</sub>
 
-APA format [https://content-library-utoronto-ca.myaccess.library.utoronto.ca/uoft/apa/style_reference_6th_ed.pdf APA guidebook] 
+ Invisible comments that only appear
+ while editing the page.
+ <!-- Note to editors: Be kind! -->
 
-Example:  Adult specimens of animals in the 'Bassaricyon' genus were defined as bearing skulls with fully erupted dentition ( Helgen etc al., 2013)
+Invisible comments that only appear
+while editing the page.
+<!-- Note to editors: Be kind! -->
 
-Helen, K.H., Pinto, C.P., Kays, R.K., Helgen, L.H., Tsuchiya, M.T., . . . Maldonado, J.M. (2013) Taxonomic revision of the olingos (Bassaricyon), with description of a new species, the Olinguito. Zookeys, 324, 1-83.Retrieved from https://zookeys.pensoft.net/articles.php?id=3550 
-
-
-* Reference to code found in a StackOverflow article 
-
-The citation would be in the code itself 
-and the reference must have a link to the original post and the authors name
-
-<source lang="R">
-fac <- function(n) {
-  ifelse(n == 1, 1, {message(paste(n-1, collapse = ",")); 
-                     stopifnot(n > 0); n * fac(n-1)})
-}
-
-# (Roland 2015)
-</source>
-
-
-[https://stackoverflow.com/questions/30349267/combining-vectorization-and-recursion-in-r Roland]
-
-* Reference from Work in a classmates Journal Entry
-
-
-=== Conclusion and outlook===
-
-
-
-==Notes and References==
+* All the allowed HTML tags can be found here [[https://meta.wikimedia.org/wiki/Help:HTML_in_wikitext]]
+== Conclusion and outlook ==
+*
+== Notes and References ==
 <references /> 
-
-
-{{Vspace}}
-
-
-
-----
-
-
-
-<!-- END -->
-

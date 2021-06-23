@@ -90,8 +90,45 @@ while editing the page.
 Links can be shown as [[http://steipe.biochemistry.utoronto.ca/abc/index.php/Sandbox]]
 ''[[http://steipe.biochemistry.utoronto.ca/abc/index.php/Sandbox]]''
 
+ You can also make piped links such as [[http://steipe.biochemistry.utoronto.ca/abc/index.php/Sandbox| this example]]
+
+You can also make piped links such as [[http://steipe.biochemistry.utoronto.ca/abc/index.php/Sandbox| this example]]
+
+
+ External link to a Web page
+ just by typing an URL, e.g. http://igem.org
+
+External link to a Web page
+just by typing an URL, e.g. http://igem.org
+
+Or you can link arbitrary text:
+[http://igem.org iGEM]
+
+ Or you can link arbitrary text:
+ [http://igem.org iGEM].  
+
+
+
+ (Note: No "|" for '''external''' links,
+ URL and text are separated by a blank,
+ and only single square brackets!)
+
+ Or you can generate a footnote-like link:
+ [http://igem.org].
+
+Or you can generate a footnote-like link:
+[http://igem.org].
+
+
+ keep in mind 
+ internal links (using [[...]] tags to link to pages on this Wiki) are separated from linked text with a pipe character: 
+ [[URL|text]].
+ External links (using [...] tags to link to pages elsewhere on the Internet) are separated from linked text with a space 
+ character: [URL text].
+
+
 
 == Conclusion and outlook ==
-*
+
 == Notes and References ==
 <references /> 

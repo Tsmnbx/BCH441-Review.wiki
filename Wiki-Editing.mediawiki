@@ -179,16 +179,8 @@ Note: take special care to ...
  * Collapsed text 3
  </div>
  </div>
+ Don't work on GitHub unfortunately 
 
-
-<div class="mw-collapsible mw-collapsed" data-expandtext="Expand" data-collapsetext="Collapse" style="width:50%; ">
-Visible text  ...
-<div class="mw-collapsible-content" style="padding:10px;">
-* Collapsed text 1
-* Collapsed text 2
-* Collapsed text 3
-</div>
-</div>
 
 
 

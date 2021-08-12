@@ -1,0 +1,52 @@
+== 1.3 Information Sources for Bioinformatics ==
+
+__TOC__
+#
+=== Objective ===
+:Understand where to get information when doing bioinformatics
+
+<div class="time-estimate">
+Time estimated:  0.5h; taken 1.28h; date started: 2019-11-11; date completed: 2019-11-11
+</div>
+
+===Progress===
+
+;Task
+:Bioinformatic Concepts Notes  <ref> Steipe(2017) Bioinformatic Concepts http://steipe.biochemistry.utoronto.ca/abc/assets/FND-BIN-Concepts.pdf</ref>
+:Lots of information needs to be examined to make conclusions in biology
+:Need more information to understand more complex principles involved in biological organization
+:Goals need to be focus of apply bioinformatics, not necessarily the tools themselves
+:Bioinformatics = data management, Computational Biology = modeling(understanding biology)
+
+;Bioinformatics Information Sources Notes<ref>Steipe(2017) Bioinformatics Information Sources http://steipe.biochemistry.utoronto.ca/abc/assets/BIN-Info_sources.pdf</ref> 
+:Wikipedia good for introduction to a topic
+:Portals such as [https://bioinformatics.ca/ Canadian Bioinformatics Workshops] good for introduction to the branches in a field of study
+:[http://www.iscb.org/ International Society for Computational Biology]
+:Journals are good for keeping up with a changing topic, for BCB there is NAR, BMC Bioinformatics and PLoS Computational Biology
+
+;NAR task
+:current database volume and the Web service volume
+:Current Database Volume is ISSN 0305-1048
+:Web service volume is EISSN 1362-4962
+
+:Task yourself to find at least one database and service that interests you, visit it and poke around. You should aim to develop an intuition for what to expect with such resources and how to use the services.
+:[http://www.treefam.org/ TreeFam - database of animal gene trees] 
+:[http://www.clantox.cs.huji.ac.il/ ClanTox] a database of animal toxins and has a service to predict if a protein sequence is toxin like found from the paper [https://academic.oup.com/nar/article/37/suppl_2/W363/1129065?searchresult=1 ClanTox: a classifier of short animal toxins]
+:List of Journals for BCB [https://en.wikipedia.org/wiki/List_of_bioinformatics_journals]
+
+
+;Unorthodox Platforms for bioinformatic information
+:[https://www.biostars.org/p/51503/ Sex Determination of Pigs] was extracted from biostars
+
+:[https://www.reddit.com/r/bioinformatics/comments/brbfb8/graduatedoctoral_programs_in_bioinformatics_for/ Reddit Thread ] Bioinformatics and animal genomes
+:[https://www.reddit.com/r/bioinformatics/comments/9stu8h/bioinformatics_and_animalrelated_data/ Another Reddit thread] Bioinformatics and animals
+:[https://www.reddit.com/r/bioinformatics/comments/601e2i/how_can_bioinformatics_be_applied_to_animal/ Yet another Reddit Thread] Bioinformatics and animals
+:[https://www.reddit.com/r/bioinformatics/comments/8k0y29/transitioning_from_field_ecology/ Last Reddit Thread] Bioinformatics and Field Ecology
+
+=== Conclusion and outlook===
+* Bioinformatics is a lot about the large amount of information found in databases that goes into understanding biology
+*Computational biology is the actual modelling and understanding of what all this data means
+* There are many resources and tools often from journals that can be found and used to learn about what you are looking for and even some less traditional means of obtaining introduction on new material like reddit and Wikipedia
+
+== Notes and References ==
+<references /> 

@@ -1,0 +1,31 @@
+== 1.4 Technical Questions ==
+
+__TOC__
+#
+== Wiki Editing==
+=== Objective ===
+:Be able to ask questions in a manner to help elicit useful responses 
+
+<div class="time-estimate">
+Time estimated:  0.5h; taken 0.5h; date started: 2019-11-11; date completed: 2019-11-11
+</div>
+
+===Progress===
+
+;Readings
+:[https://www.r-project.org/posting-guide.html  R posting Guide]
+:Make sure you ask precise questions and use other resources before getting help from the appropriate R list
+
+:[https://stackoverflow.com/help/minimal-reproducible-example How to create a Minimal, Reproducible Example]
+:A reproducible example needs to be as small as possible, have all parts of the problem, and problem can be reproduced when code is run
+
+:[http://www.catb.org/~esr/faqs/smart-questions.html How To Ask Questions The Smart Way]
+:Try to find the answer through, experimentation, previous archived questions, searching the web etc
+:When asking show you’ve done some work to try and find an answer
+
+
+=== Conclusion and outlook===
+
+*In this module the readings went over how and where to ask questions, the last one, in particular, was broader to any real technical comp sci related question
+* Being precise and understanding the fundamentals of what you are asking(what the error is what the goal is etc) are important for getting useful responses
+* The diction and tone of the last resource was defiantly different than most academic works I have come across

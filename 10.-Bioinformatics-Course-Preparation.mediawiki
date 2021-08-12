@@ -1,0 +1,14 @@
+== Bioinformatics Course Preparation ==
+
+__TOC__
+#
+=== Objective ===
+:To know the information in the following:
+
+:Journal entry for [https://github.com/Tsmnbx/BCH441-Review/wiki/4.-Insights insights! git entry] on [http://steipe.biochemistry.utoronto.ca/abc/index.php/ABC-Insights insights!]
+:Journal entry for [https://github.com/Tsmnbx/BCH441-Review/wiki/9.-Plagiarism-and-Academic-Integrity Academic Integrity and Plagiarism git entry] on [http://steipe.biochemistry.utoronto.ca/abc/index.php/ABC-Academic_integrity  Academic Integrity and Plagiarism ]
+:Journal entry for [https://github.com/Tsmnbx/BCH441-Review/wiki/8.-Information-Sources-for-Bioinformatics Information Sources for Bioinformatics git entry] on [http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-Info_sources Information Sources for Bioinformatics]
+:Journal entry for [https://github.com/Tsmnbx/BCH441-Review/wiki/9.-Data-Backup-Best-Practice Data Backup Best Practice git entry] on [http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Backups Data Backup Best Practice]
+:Journal entry for [https://github.com/Tsmnbx/BCH441-Review/wiki/5.-Cargo-Cult-Science Cargo Cult Science git entry] on [http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Cargo_Cult Cargo Cult Science]
+:Journal entry for [https://github.com/Tsmnbx/BCH441-Review/wiki/6.-Netiquette---(Network-Etiquette) Netiquette - (Network Etiquette) git entry] on [http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Netiquette Netiquette - (Network Etiquette)]
+:Journal entry for [https://github.com/Tsmnbx/BCH441-Review/wiki/7.-Technical-Questions Technical Questions git entry] on [http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Technical_questions Technical Questions]

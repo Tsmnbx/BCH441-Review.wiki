@@ -265,17 +265,6 @@ __TOC__
 
 
 
-
-
-=== Functional Annotation === 
-
-=== Sequence === 
-
-
-
-=== Genome Analysis === 
-
-
 ==Template==
 
 

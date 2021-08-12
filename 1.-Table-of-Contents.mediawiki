@@ -1,27 +1,32 @@
 __TOC__
 ==Links to all of the lessons in order==
 
-- [ ] 1)	http://steipe.biochemistry.utoronto.ca/abc/images/a/ae/ABC-units_map.svg
+1)	http://steipe.biochemistry.utoronto.ca/abc/images/a/ae/ABC-units_map.svg
 
-- [ ] 2)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Wiki_editing
+=== Academic Preparation ===
 
-- [ ] 3)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Journal
+2)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Wiki_editing
 
-- [ ] 4)	http://steipe.biochemistry.utoronto.ca/abc/index.php/ABC-Insights
+3)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Journal
 
-- [ ] 5)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Cargo_Cult
+4)	http://steipe.biochemistry.utoronto.ca/abc/index.php/ABC-Insights
 
-- [ ] 6)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Netiquette
+5)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Cargo_Cult
 
-- [ ] 7)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Technical_questions
+6)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Netiquette
 
-- [ ] 8)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-Info_sources
+7)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Technical_questions
 
-- [ ] 9)	http://steipe.biochemistry.utoronto.ca/abc/index.php/ABC-Academic_integrity
+8)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-Info_sources
 
-- [ ] 10)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Backups
+9)	http://steipe.biochemistry.utoronto.ca/abc/index.php/ABC-Academic_integrity
 
-- [ ] 11)	http://steipe.biochemistry.utoronto.ca/abc/index.php/ABC-BIN-Preparation
+10)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Backups
+
+11)	http://steipe.biochemistry.utoronto.ca/abc/index.php/ABC-BIN-Preparation
+
+=== Introduction to R Programming  ===
+
 
 - [ ] 12)	http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Installation
 
@@ -51,6 +56,10 @@ __TOC__
 
 - [ ] 25)	http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Coding_style
 
+
+
+=== Writing Code === 
+
 - [ ] 26)	http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Introduction
 
 - [ ] 27)	http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Optimization
@@ -71,12 +80,16 @@ __TOC__
 
 - [ ] 35)	http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Unit_testing
 
+=== Bimolecular Data and Databases === 
+
 - [ ] 36)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-MYSPE
 
 - [ ] 37)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Cell_cycle
 
 - [ ] 38)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-Abstractions
 
+
+=== Information/Probability Significance === 
 
 - [ ] 39)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-STA-Bayes_theorem
 
@@ -89,6 +102,10 @@ __TOC__
 - [ ] 43)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-STA-Hypothesis_testing
 
 - [ ] 44)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-MAT-Graphs_and_networks
+
+
+
+=== Functional Annotation === 
 
 - [ ] 45)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-SYS-Concepts
 
@@ -130,6 +147,8 @@ __TOC__
 
 - [ ] 64)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-FUNC-Semantic_similarity
 
+=== Bimolecular Data and Databases === 
+
 - [ ] 65)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-SX-Concepts
 
 - [ ] 66)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-Storing_data
@@ -150,6 +169,8 @@ __TOC__
 
 - [ ] 74)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-Data_integration
 
+=== Functional Annotation === 
+
 - [ ] 75)	http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Scripting_data_downloads
 
 - [ ] 76)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Homology
@@ -168,6 +189,9 @@ __TOC__
 
 - [ ] 83)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-FUNC-Annotation
 
+
+=== Sequence Alignment === 
+
 - [ ] 84)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-ALI-Alignment
 
 - [ ] 85)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-ALI-Optimal_sequence_alignment
@@ -184,6 +208,8 @@ __TOC__
 
 - [ ] 91)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-ALI-MSA
 
+=== Phylogenetic Analysis === 
+
 - [ ] 92)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-PHYLO-Concepts
 
 - [ ] 93)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-PHYLO-Data_preparation
@@ -198,6 +224,8 @@ __TOC__
 
 - [ ] 98)	http://steipe.biochemistry.utoronto.ca/abc/index.php/ABC-INT-Phylogeny
 
+=== Genome Analysis === 
+
 - [ ] 99)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-Genome-Sequencing
 
 - [ ] 100)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-Genome-NGS_bioinformatics
@@ -211,6 +239,9 @@ __TOC__
 - [ ] 104)	http://steipe.biochemistry.utoronto.ca/abc/index.php/ABC-INT-Genome_annotation
 
 - [ ] 105)	http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-SX-PDB
+
+
+=== Protein Structure === 
 
 - [ ] 106)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-SX-Chimera
 
@@ -232,6 +263,17 @@ __TOC__
 
 - [ ] 115)	http://steipe.biochemistry.utoronto.ca/abc/index.php/ABC-INT-Homology_modelling
 
+
+
+
+
+=== Functional Annotation === 
+
+=== Sequence === 
+
+
+
+=== Genome Analysis === 
 
 
 ==Template==

@@ -20,7 +20,6 @@ When possible use different backups
 
 [https://www.google.ca/search?q=backup+options&num=20&tbs=qdr:y  Back-Up Strategies Google Search]
 
-<ref> Steipe(2017) Data Backup Best Practice http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Backups</ref>
 
 
 == Notes and References ==

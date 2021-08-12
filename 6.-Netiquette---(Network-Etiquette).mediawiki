@@ -1,7 +1,10 @@
 == 1.5 Netiquette - (Network Etiquette) ==
 
-;Objective
-:Gain familiarity with the way you communicate in mailing list and internet forums
+__TOC__
+#
+== Wiki Editing==
+=== Objective ===
+Gain familiarity with the way you communicate in mailing list and internet forums
 
 <div class="time-estimate">
 Time estimated:  0.5h; taken 0.13h; date started: 2019-11-11; date completed: 2019-11-11

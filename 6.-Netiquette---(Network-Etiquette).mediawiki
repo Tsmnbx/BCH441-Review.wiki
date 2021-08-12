@@ -1,0 +1,24 @@
+== 1.5 Netiquette - (Network Etiquette) ==
+
+;Objective
+:Gain familiarity with the way you communicate in mailing list and internet forums
+
+<div class="time-estimate">
+Time estimated:  0.5h; taken 0.13h; date started: 2019-11-11; date completed: 2019-11-11
+</div>
+
+===Progress===
+
+;Read through the [http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Netiquette Netiquette]
+
+Think about what you want to write and be able to condense it into a few words
+
+Its good to demonstrate that you have put thought into getting solving the issue
+
+
+=== Conclusion and outlook===
+
+*Be specific, good subject lines and problem descriptions
+*Don’t respond to people directly
+*Don’t hijack threads
+*Describe problems and show that there was a resolution very similar to 1.4

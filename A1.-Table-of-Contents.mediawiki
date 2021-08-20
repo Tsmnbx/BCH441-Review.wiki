@@ -80,7 +80,7 @@ __TOC__
 
 - [ ] 35)	http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Unit_testing
 
-=== Bimolecular Data and Databases === 
+=== Bimolecular Data and Databases Part I === 
 
 - [ ] 36)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-MYSPE
 
@@ -105,7 +105,7 @@ __TOC__
 
 
 
-=== Functional Annotation === 
+=== Functional Annotation Part I === 
 
 - [ ] 45)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-SYS-Concepts
 
@@ -147,7 +147,7 @@ __TOC__
 
 - [ ] 64)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-FUNC-Semantic_similarity
 
-=== Bimolecular Data and Databases === 
+=== Bimolecular Data and Databases Part II === 
 
 - [ ] 65)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-SX-Concepts
 
@@ -169,7 +169,7 @@ __TOC__
 
 - [ ] 74)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-Data_integration
 
-=== Functional Annotation === 
+=== Functional Annotation Part II === 
 
 - [ ] 75)	http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Scripting_data_downloads
 

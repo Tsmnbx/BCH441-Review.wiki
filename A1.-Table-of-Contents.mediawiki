@@ -5,25 +5,25 @@ __TOC__
 
 === Academic Preparation ===
 
-2)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Wiki_editing
+2)	[https://github.com/Tsmnbx/BCH441-Review/wiki/A2.-Wiki-Editing Wiki Editing Entry] on http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Wiki_editing
 
-3)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Journal
+3)	[https://github.com/Tsmnbx/BCH441-Review/wiki/A3.-FND-Journal FND Journal Entry] on http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Journal
 
-4)	http://steipe.biochemistry.utoronto.ca/abc/index.php/ABC-Insights
+4)	[https://github.com/Tsmnbx/BCH441-Review/wiki/A4.-Insights Insights Entry] on http://steipe.biochemistry.utoronto.ca/abc/index.php/ABC-Insights
 
-5)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Cargo_Cult
+5)	[https://github.com/Tsmnbx/BCH441-Review/wiki/A5.-Cargo-Cult-Science Cargo Cult Science Entry] on http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Cargo_Cult
 
-6)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Netiquette
+6)	[https://github.com/Tsmnbx/BCH441-Review/wiki/A6.-Netiquette---(Network-Etiquette) Netiquette (Network Etiquette) Entry] on http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Netiquette
 
-7)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Technical_questions
+7)	[https://github.com/Tsmnbx/BCH441-Review/wiki/A7.-Technical-Questions Technical Questions Entry] on http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Technical_questions
 
-8)	http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-Info_sources
+8)	[ https://github.com/Tsmnbx/BCH441-Review/wiki/A8.-Information-Sources-for-Bioinformatics Information Sources for Bioinformatics Entry] on http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-Info_sources
 
-9)	http://steipe.biochemistry.utoronto.ca/abc/index.php/ABC-Academic_integrity
+9)	[https://github.com/Tsmnbx/BCH441-Review/wiki/A9.-Plagiarism-and-Academic-Integrity Entry] on http://steipe.biochemistry.utoronto.ca/abc/index.php/ABC-Academic_integrity
 
-10)	http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Backups
+10)	[https://github.com/Tsmnbx/BCH441-Review/wiki/B10.-Data-Backup-Best-Practice Data Backup Best Practice Entry] on http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Backups
 
-11)	http://steipe.biochemistry.utoronto.ca/abc/index.php/ABC-BIN-Preparation
+11)	[https://github.com/Tsmnbx/BCH441-Review/wiki/B11.-Bioinformatics-Course-Preparation Bioinformatics Course Preparation Entry] on http://steipe.biochemistry.utoronto.ca/abc/index.php/ABC-BIN-Preparation
 
 === Introduction to R Programming  ===
 

@@ -19,7 +19,7 @@ __TOC__
 
 8)	[ https://github.com/Tsmnbx/BCH441-Review/wiki/A8.-Information-Sources-for-Bioinformatics Information Sources for Bioinformatics Entry] on http://steipe.biochemistry.utoronto.ca/abc/index.php/BIN-Info_sources
 
-9)	[https://github.com/Tsmnbx/BCH441-Review/wiki/A9.-Plagiarism-and-Academic-Integrity Entry] on http://steipe.biochemistry.utoronto.ca/abc/index.php/ABC-Academic_integrity
+9)	[https://github.com/Tsmnbx/BCH441-Review/wiki/A9.-Plagiarism-and-Academic-Integrity Plagiarism and Academic Integrity Entry] on http://steipe.biochemistry.utoronto.ca/abc/index.php/ABC-Academic_integrity
 
 10)	[https://github.com/Tsmnbx/BCH441-Review/wiki/B10.-Data-Backup-Best-Practice Data Backup Best Practice Entry] on http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Backups
 

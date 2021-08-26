@@ -1,0 +1,158 @@
+== Installing R and RStudio ==
+
+
+__TOC__
+#
+
+
+=== Objective ===
+:To install R and Rstudio and begin to be familiar with working with Rstudio and installing packages for R
+
+<div class="time-estimate">
+Time estimated: 1.5 h; taken 1.67 h; date started: 2019-10-26; date completed: 2019-10-26
+</div>
+
+===Progress===
+
+;Introduction to R <ref> Steipe (2018) Installing R and RStudio http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Installation#cite_ref-0</ref>
+: Learned that R is a very useful tool for analysis and data manipulation, very useful for numerical analysis and graph plotting
+
+;Before you begin
+: Learned about some of the formats for R based lessons such as <code>mononspaced font example</code> and <u>underline</u> (view source to see what this looks like)
+: > command, In R means input prompt, the > just means R is waiting for a response, don't type > along with your response
+:[<number>] This is R output some symbols have specific [http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Installation#cite_ref-2 meaning for computers] (click the link for details)
+
+;Environment
+:Installed R and required packages from including the binary [https://cran.r-project.org/ CRAN (the Comprehensive R Archive Network)] also learned that its good to download Xquartz every time you update your Mac 
+:Successfully launched R
+:Download Rstuido from [https://rstudio.com/ Rstudio]
+:Successfully lanched Rstudio and ran the getwd() command (which lets you know the current working directory)
+: When using a function from a package, use "package::function()" to use that function
+
+:Went through [https://cran.r-project.org/web/packages/ Cortibuted Packages] page
+:Ran library() which shows downloaded packages and search() which shows loaded packages
+: Installed sequir and used the following commands
+
+
+R commands
+<source lang="R">
+??install
+?install.packages
+install.packages("seqinr")
+#the output I got
+library(help="seqinr") # This is some help and explains the fucntions we can use
+library("seqinr") # although this wasn't in the  task instructions I had to use this or the next command wouldn't have worked
+ls("package:seqinr") # this list the functions we can use
+?seqinr::a
+seqinr::a("Tyr")
+[1] "Y"
+seqinr::words(3, c("A", "G", "C", "U")) 
+#(Boris 2019)
+</source>
+
+
+ 
+
+[http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Installation#cite_ref-2 Boris]
+
+Completed the Second task, looking at and plotting data from seqinr
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+R commands for data manipulation
+<div class="mw-collapsible-content">
+<source lang="R">
+
+?data
+data(package="seqinr")            # list the available data
+data(aaindex, package="seqinr")   # load ''aaindex''
+?aaindex     # This information is List of 544 physicochemical and biological properties for the 20 amino-acids
+aaindex$FASG890101                # two of the indices ...
+aaindex$PONJ960101
+ 
+# Lets use the data: plot amino acid single-letter codes by hydrophobicity
+# and volume. The values come from the dataset. Copy and paste the commands,
+# we'll discuss them in detail later.
+ 
+plot(aaindex$FASG890101$I,
+     aaindex$PONJ960101$I,
+     xlab="hydrophobicity", ylab="volume", type="n")
+text(aaindex$FASG890101$I,
+     aaindex$PONJ960101$I,
+     labels=a(names(aaindex$FASG890101$I)))
+
+#(Boris 2019)
+</source>
+ </div>
+ </div>
+
+[http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Installation#cite_ref-2 Boris]
+
+
+
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+R commands used to preview what statistics in R looks like
+<div class="mw-collapsible-content">
+<source lang="R">
+
+seqinr::choosebank("swissprot")
+mySeq <- seqinr::query("mySeq", "N=MBP1_YEAST")
+mbp1 <- seqinr::getSequence(mySeq)
+seqinr::closebank()
+x <- seqinr::AAstat(mbp1[[1]])
+barplot(sort(x$Compo), cex.names = 0.6)
+
+#(Boris 2019)
+</source>
+ </div>
+ </div>
+[http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Installation#cite_ref-2 Boris]
+
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+R commands used install packages and check if it works
+<div class="mw-collapsible-content">
+<source lang="R">
+
+if (! requireNamespace("seqinr", quietly=TRUE)) {
+  install.packages("seqinr")
+}
+# You can get package information with the following commands:
+library(help = seqinr)       # basic information
+browseVignettes("seqinr")    # available vignettes
+data(package = "seqinr")     # available datasets
+
+#(Boris 2019)
+</source>
+ </div>
+ </div>
+[http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Installation#cite_ref-2 Boris]
+
+
+
+;Finding Packages
+: 
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+R commands used install packages and check if it works
+<div class="mw-collapsible-content">
+<source lang="R">
+if (! requireNamespace("sos", quietly=TRUE)) { # In the website the sos was not in quotes and it took me a while to relaize this was the issue
+    install.packages("sos")
+}
+library(help = sos)       # basic information
+browseVignettes("sos")    # available vignettes
+ 
+sos::findFn("moving average")
+
+#(Boris 2019)
+</source>
+ </div>
+ </div>
+[http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Installation#cite_ref-2 Boris]
+
+=== Conclusion and outlook===
+
+* In this module, I went through downloading R and Rstudio and getting used to some of the commands and feel of R. I have programmed before and I know how to program in Python, C, and Java. I know quite a bit of command line as well so much of the things we did here were familiar. 
+*I ran into a couple of issues but after taking a look at the code more closely I was able to resolve them.
+* R is very easy and straightforward to use and It seems that we will be able to start doing useful things in no time!
+
+
+== Notes and References ==
+<references /> 

@@ -36,7 +36,8 @@ Time estimated: 0.5 h; taken  0.5 h; date started: 2019-10-24; date completed: 2
 :Put more files in one folder and have an 99-Archive folder its directory name
 :don't store the same contents in more than one place
 :If it is a must, store contents as an alias instead of multiple locations on your computer
- On the Mac, you select a file or folder and <option><command><drag> it to a new location to create an alias, or hit <command>L
+ On the Mac, you select a file or folder and <option><command><drag> it to a new location to 
+ create an alias, or hit <command>L
 
 ====Biocomputing tools====
 :Tools include the command line interface, such as the Mac Terminal, a package manager that helps make sure your dependencies are all together, such as [https://brew.sh/ Homebrew]

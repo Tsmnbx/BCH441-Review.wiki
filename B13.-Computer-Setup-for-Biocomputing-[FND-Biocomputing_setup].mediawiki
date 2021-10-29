@@ -1,0 +1,35 @@
+__TOC__
+
+== Computer Setup for Biocomputing [FND-Biocomputing_setup] ==
+=== Objective ===
+: To gain familiarity with the tools used in biocomputing and understand the file, directory and computer configuration setup for effective biocomputing
+
+<div class="time-estimate">
+Time estimated: 0.5 h; taken  0.5 h; date started: 2019-10-24; date completed: 2019-10-24
+</div>
+
+===Progress===
+
+
+;Creating and consuming <ref> Steipe (2018). Computer Setup for Biocomputing http://steipe.biochemistry.utoronto.ca/abc/index.php/FND-Biocomputing_setup</ref>
+:In this module, we have explored how to change the way we think about using our digital devices and in this case our computer
+:Instead of simply conforming to existing frameworks we seek to customize our computer for our own uses 
+
+;Paths, Folders and Files 
+:Your computer has a lot of files from apps to word documents and subsystems that read and write to files and handle input and output
+:A filename has its given name and its extension which tells you the type of file such as an mp3 or a word document 
+:A path on your computer is the location on your computer a file or directory resides in a tree-like structure
+:For organization start filenames with numbers such as 04, 05 and dates in YYYY-MM-DD format
+:Put more files in one folder and have an arkive folder with 99 to prefix its directory name
+:If it is a must, store contents as an alias instead of multiple locations on your computer
+
+;Biocomputing tools 
+:Tools include the commandline interface, such as the Mac Terminal, a package manager that helps make sure your dependencies are all together, such as [https://brew.sh/ Homebrew]
+: Version control, such as Git, programming languages such as Python or R and finally LaTeX, which although you can download, you can use [https://www.overleaf.com/ Overleaf] and [http://detexify.kirelabs.org/classify.html detexify] to help you write LeTeX
+
+=== Conclusion and outlook===
+
+In this module, we learned about some of the ways to start thinking in order to effectively use biocomputing tools and what these tools are. In addition, it gave some very useful tips on how to organize your computer not just for biocomputing but for your personal life and other projects!
+
+== Notes and References ==
+<references /> 

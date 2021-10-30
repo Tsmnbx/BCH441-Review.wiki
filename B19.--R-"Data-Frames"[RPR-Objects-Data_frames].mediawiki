@@ -13,6 +13,9 @@ Time estimated:  0.75h; taken 0.42h; date started: 2019-10-29; date completed: 2
 
 ===Progress===
 
+:DataFrames are the most commonly used data object in R
+
+
 ====Data Frame from tsv File====
 <div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
 R Data Frame
@@ -273,4 +276,7 @@ $class
 *In the future will have to use these concepts as Data frames are very important in Bioinformatics 
 
 == Notes and References ==
+: Two most important formats for generic text-based datafiles are "tab"-separated values (.tsv) and "comma"-separated values (.csv).
+
+
 <references /> 

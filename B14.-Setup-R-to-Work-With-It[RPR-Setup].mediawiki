@@ -19,6 +19,23 @@ Time estimated: 1.5 h; taken 1.5h; date started: 2019-10-27; date completed: 201
 ====Git Version control====
 :Read about git version control and made sure I installed it from [https://support.rstudio.com/hc/en-us/articles/200532077-Version-Control-with-Git-and-SVN Here] I already had git from previous courses
 
+:Instructions for Task 
+
+ Then do the following:
+
+ open RStudio
+ Select File → NewProject...
+ Click on Version Control
+ Click on Git
+ Enter https://github.com/hyginn/R_Exercise-BasicSetup as the Repository URL.
+ Type a <tab> character, the Project directory name field should then autofill to read R_Exercise-BasicSetup
+ Click on Browse... to find your Course Folder. (The one that you have already created). Click Open.
+ Click Create Project; the project files should be downloaded and the console should prompt you to type init() to begin.
+ Type init() into the console pane.
+ An R script should load.
+
+ Explore the script and follow its instructions.
+
 ====Began the task R_Exercise-BasicSetup====
 :Learned about the four areas in Rstudio, the top left is "Script Pane", where you read and write files, the bottom left is the Console for commands, the top right is the "Environmental Pane" which has information on variables
 :and the bottom right has information such as files in the current directory

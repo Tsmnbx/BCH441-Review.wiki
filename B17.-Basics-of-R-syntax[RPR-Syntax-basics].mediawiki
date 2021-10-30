@@ -1,0 +1,181 @@
+__TOC__
+
+==Basics of R syntax[RPR-Syntax basics]==
+
+===Objective===
+:The familiarization of R's objects, operations, variable naming and expressions
+
+<div class="time-estimate">
+Time estimated: 0.75h; taken 0.82h; date started: 2019-10-28; date completed: 2019-10-28
+</div>
+
+===Progress===
+Information from  <ref>Steipe (2019) Basics of R syntax http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Syntax_basics</ref>
+
+===Operators===
+: Tried out operators see code below
+
+R commands used in this task
+
+
+> init()
+> 5
+[1] 5
+> 5+ 3
+[1] 8
+> ls()
+[1] "init"       "objectInfo"
+> 5 + 1/2
+[1] 5.5
+> 3 * 2+1
+[1] 7
+> 3 *(2+1)
+[1] 9
+> 2^3
+[1] 8
+> 8^(1/3)
+[1] 2
+> 7 %% 2 # Modulo is the remainder of integer division
+[1] 1
+> 7 %/%2 # This should round down I believe
+[1] 3
+> TRUE
+[1] TRUE
+> FALSE
+[1] FALSE
+> !TRUE
+[1] FALSE
+> !FALSE
+[1] TRUE
+>  1 == 2
+[1] FALSE
+> 1 !=2
+[1] TRUE
+> 1 < 2
+[1] TRUE
+> 1>2
+[1] FALSE
+>  1>1
+[1] FALSE
+> 1 < 1
+[1] FALSE
+> 1 <= 1
+[1] TRUE
+> TRUE & TRUE
+[1] TRUE
+> TRUE and FALSE
+Error: unexpected symbol in "TRUE and"
+> TRUE & FALSE
+[1] FALSE
+> FALSE && FALSE
+[1] FALSE
+> !(FALSE & TRUE)
+[1] TRUE
+> TRUE | TRUE
+[1] TRUE
+> TRUE     | TRUE
+[1] TRUE
+> 
+> TRUE | FALSE
+[1] TRUE
+> FALSE | FALSE
+[1] FALSE
+> !(FALSE) | (!FALSE)) # My prediction is FALSE
+Error: unexpected ')' in "!(FALSE) | (!FALSE))"
+> !(FALSE | (!FALSE)) # My prediction is FALSE
+[1] FALSE
+
+
+
+
+===Practice with operations===
+:practiced the operations, learned that you often get more than one TRUE and FALSE statement
+
+
+R commands used in practice
+
+ > numbers <- c(16, 20, 3, 5, 9)
+ > ls()
+ [1] "init"       "numbers"    "objectInfo"
+ > numbers
+ [1] 16 20  3  5  9
+ > lastNum <-tail(numbers, 1)
+ > lastNum
+ [1] 9
+ > lastNum <-tail(numbers,2)
+ > lastNum
+ [1] 5 9
+ > # tail numbers takes two arguments the "array" of numbers and the number
+ > # of elements you want to return from the end of the array and returns those numbers
+ > numbers <- sample(1:20,5)
+ > print(numbers)
+ [1] 18  8 15  7  6
+ > numbers
+ [1] 18  8 15  7  6
+ > (numbers <- sample(1:20, 5)) 
+ [1]  2 10  6  1 19
+ > (numbers <- sample(1:20, 5)) 
+ [1] 13 15  3  5 17
+ > # sample gives returns random numbers (number of which from 2nd arg) 
+ > # in a "vector" and the range is the first arg
+ > (numbers <- sample(1:20, 5)) # the parentheses around the whole expression prints right away
+ [1] 17  1 19  8  9
+ > (lastNum < 6 | lastNum > 10)
+ [1]  TRUE FALSE
+ > ((lastNum < 6) | (lastNum > 10))
+ [1]  TRUE FALSE
+ > ((lastNum < 6) | (lastNum > 10)) == TRUE
+ [1]  TRUE FALSE
+ > ((lastNum >= 10) & (lastNum < 20))
+ [1] FALSE FALSE
+ > (((lastNum/7)*100 %/% 1)^(1/3)) == 2
+ [1] FALSE FALSE
+ > ls()
+ [1] "init"       "lastNum"    "numbers"    "objectInfo"
+ > #solution comapare
+ > lastNum < 6 | lastNum > 10
+ [1]  TRUE FALSE
+ > lastNum >= 10 & lastNum < 20
+ [1] FALSE FALSE
+ > ((((9/7) - ((((9/7) * 10) %/% 1 )/10)) * 100) %/% 1 )^(1/3) == 2
+ [1] TRUE
+ #(Boris 2019)
+
+ > lastNum
+ [1] 5 9
+
+ # escape character allows you to halt operations
+
+
+
+[http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Syntax_basics Boris]
+===Variables===
+:Practice and Learning about variables
+
+R commands used in varaibles practice
+
+ make.names
+ > ?reserved
+ > a = 5
+ > ?"<-"
+ > #Shouldn't use <<--
+ > # I don't like...
+ > col <- c("red", "grey")
+ > hist(rnorm(200), col=col)
+ > 
+ > # I prefer instead something like...
+ > stripes <- c("red", "grey")
+ > hist(rnorm(200), col=stripes)
+ > 
+ #(Boris 2019)
+ #too.fun.varaible too_fun_var and tooFunVar are variable names
+
+
+
+[http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Syntax_basics Boris]
+
+=== Conclusion and outlook===
+*In this module we became familiar with the various operations which for the most part are the same or similar to other languages
+*The exponent operation is ^ instead of ** and there is an operation called integre division (%/%) as it appears R does not have different number types like long, float or in
+*The TRUE and FALSE are the boolean variables and & and | are the and or respectively, the <- and -> are the assignment variables
+*The one thing that seemed kind of funky was in the operations practice you get sub solutions for the FALSE and TRUE statements, but this will probably become clearer as I move through the modules

@@ -4,7 +4,7 @@
 __TOC__
 #
 
-;Objective
+===Objective===
 :Become familiar with R list and  operations on them
 
 <div class="time-estimate">
@@ -13,9 +13,33 @@ Time estimated: 0.75h; taken 0.46h; date started: 2019-10-30; date completed: 20
 
 ===Progress===
 
-;Notes <ref>Steipe (2018) R "Lists" http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Objects-Lists</ref>
-:Vectors and Matrices have to have the same type, data frames can have different types but all atomic and column lengths must be of the same size
-:List can have any type, c() creates vectors and list() creates list
+====Notes <ref>Steipe (2018) R "Lists" http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Objects-Lists</ref>====
+:Vectors and Matrices have to have the same type, data frames can have different types but all "atomic" (can't store vectors in dataframe columns) and column lengths must be of the same size
+:List can have any type, they are simply ordered collections of components 
+: Components can be characters, booleans, any kind of numeric data, even functions and they can have different size.
+: c() creates vectors and list() creates list
+
+: Components are accessed through their index in double square brackets, or through their name, using the "$" operator, if the name has been defined
+
+:Example: 
+
+ pUC19 <- list(size=2686, marker="ampicillin", ori="ColE1", accession="L01397", BanI=c(235, 408, 550, 1647) )
+
+ objectInfo(pUC19)
+ pUC19[[1]]
+ pUC19[[2]]
+ pUC19$ori
+ pUC19$BanI[2]
+
+
+
+: Note :data.frame() example, we stored multiple restriction enzymes in one string, separated by commas
+: Can take such strings apart again with strsplit() function, the string itself has to be one single element in the data frame's column
+: Lists have no such restriction. In previous example above,assigned a vector of restriction site positions to element "BanI"
+
+: You could now create a list of lists, and that list of lists could hold an entire plasmid database 
+
+: This is the task!
 
 <div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
 R List example
@@ -95,7 +119,7 @@ $names
 [http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Objects-Lists Boris]
 
 
-;Task
+====Task====
 :Was able to go through some list operations such as lapply()
 
 <div class="toccolours mw-collapsible mw-collapsed" style="width:800px">

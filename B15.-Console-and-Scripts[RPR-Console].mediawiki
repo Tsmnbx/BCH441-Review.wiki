@@ -14,6 +14,16 @@ Time estimated:  1h; taken 0.13h; date started: 2019-10-27; date completed: 2019
 ====Typing code or executing it?====
 :Learned you can run an entire script using source("<filename>") <ref> Steipe (2018) Console and scripts http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Console</ref>
 
+====User interface====
+
+:Both R and RStudio have a GUI(Graphic User Interface as opposed to a command line interface) for common tasks
+:Example, there are a number of menu items such as"File", "Edit", "Format", "Window", "Help" ... all of which can also be accessed through the command line in the console
+
+
+:GUIs are useful when you are not sure what you want to do or how to go about it
+:Command line is much more powerful when you have more experience and know your way around in principle
+:R has both options.
+
 
 === Conclusion and outlook===
 *This was a very straightforward module it mainly went over some review from 2.3 and how to learn more about R

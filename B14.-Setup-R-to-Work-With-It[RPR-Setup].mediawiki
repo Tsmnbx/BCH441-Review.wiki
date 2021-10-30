@@ -56,7 +56,19 @@ Time estimated: 1.5 h; taken 1.5h; date started: 2019-10-27; date completed: 201
 :Learned if you type the first three letters autocomplete will give options that can be selected from using up and down arrows and is not case sensitive 
 
 ====Working Directory====
-: Learned that setwd("<working Directory>") sets the directing to work in
+:On Mac and Unix systems, the usual shorthand notation for relative paths can be used
+: ~ for the home directory
+: . for the current directory 
+:.. for the parent of the current directory
+
+:In Windows system backslashes – "\" –  work as escape characters in R
+:Example: the string "\n" means newline, and "\t" means tab
+:R gets confused when you put backslashes into string literals, such as Windows path names
+:Solution: simply use forward slashes instead of backslashes for specifying paths R will translate for operating system
+:Instead of C:\documents\projectfiles you write C:/documents/projectfiles
+:Note that on Windows the ~ tilde is a shorthand for the directory in which R is installed not user's home directory
+
+:Learned that setwd("<working Directory>") sets the directing to work in
 :Learned that pathnames prefixed with ~ home directory, .  current directory and .. for the parent of the current directory
 
 :For the next task I found the parent directory to be "/Users/joshuaefe/Documents/BCH441"

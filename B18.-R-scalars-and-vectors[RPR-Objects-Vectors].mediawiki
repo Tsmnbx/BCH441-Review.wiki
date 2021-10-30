@@ -1,0 +1,1062 @@
+
+
+== R scalars and vectors[RPR-Objects-Vectors] ==
+
+
+__TOC__
+
+===Objective===
+: To become familiar with scalars, matrices vector objects in R, as well as operating on them
+
+<div class="time-estimate">
+Time estimated: 1h; taken 2.18h; date started: 2019-10-28; date completed: 2019-10-29
+</div>
+
+===Progress===
+==== Notes ====
+:R objects can be scalars(single value), vectors(multiple values), Matrices(vectors 2+ dimensions), data frames and list <ref>Steipe (2018) R scalars and vectors http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Objects-Vectors</ref>
+:Scalars are vectors with length 1; however key thing to note, when indexing vectors, <u>index starts with 1, NOT 0</u> like most programming languages
+:Scalar types have modes, modes include are numeric(types: complex numbers, integers, floats), logical(type boolean), character(type string), list function and expression
+
+
+
+R typeof, class, mode and objectinfo
+
+
+ > typeof(TRUE)
+ [1] "logical"
+ > class(3l)
+ Error: unexpected symbol in "class(3l"
+ > class(3L)
+ [1] "integer"
+ > class(3)
+ [1] "numeric"
+ > class(3.0)
+ [1] "numeric"
+ > mode(print
+ + 
+
+ > mode(print)
+ [1] "function"
+ > class(3.0L)
+ [1] "integer"
+ Warning message:
+ integer literal 3.0L contains unnecessary decimal point 
+
+
+ > ?class
+ > objectInfo(4)
+ object contents:[1] 4
+
+ structure of object:
+  num 4
+
+ mode:    numeric 
+ typeof:  double 
+ class:   numeric 
+
+
+
+;Scalar Data Task
+
+
+
+
+R Scalar Practice
+
+ > init()
+ > objectInfo
+ function(x) {
+    # Function to combine various information items about R objects
+    #
+    # Input: an R object
+    # Value: none - prints information as side-effect
+
+    cat("object contents:")
+    print(x, digits = 22)  # print value at maximal precision
+
+    cat("\nstructure of object:\n")
+    str(x)
+
+    if (! is.list(x)) { # Don't use cat() if x is a list. cat() can't handle lists.
+        cat("\nmode:   ", mode(x), "\n")
+        cat("typeof: ", typeof(x), "\n")
+        cat("class:  ", class(x), "\n")
+    }
+
+    # if the object has attributes, print them too
+    if (! is.null(attributes(x))) {
+        cat("\nattributes:\n")
+        attributes(x)
+    }
+    # Done
+ }
+ > # When type function without parentheses see source code
+ > objectInfo(3.0)
+ object contents:[1] 3
+
+ structure of object:
+  num 3
+
+ mode:    numeric 
+ typeof:  double 
+ class:   numeric 
+ > objectInfo(3.0e0) # What expontional notation looks like
+ object contents:[1] 3
+
+ structure of object:
+  num 3
+
+ mode:    numeric 
+ typeof:  double 
+ class:   numeric 
+ > ObjectInto(3.0)
+ Error in ObjectInto(3) : could not find function "ObjectInto"
+ > objectInto(3) # Intgers are floats be default
+ Error in objectInto(3) : could not find function "objectInto"
+ > objectInfo(3) # Intgers are floats be default
+ object contents:[1] 3
+
+ structure of object:
+  num 3
+
+mode:    numeric 
+typeof:  double 
+class:   numeric 
+> objectInfo(3) # special integer notation
+object contents:[1] 3
+
+structure of object:
+ num 3
+
+ mode:    numeric 
+ typeof:  double 
+ class:   numeric 
+ > objectInfo(3L) # special integer notation
+ object contents:[1] 3
+
+ structure of object:
+  int 3
+
+ mode:    numeric 
+ typeof:  integer 
+ class:   integer 
+ > 3L/2
+ [1] 1.5
+ > 3L/2L
+ [1] 1.5
+ > 3L == 3
+ [1] TRUE
+ > objectInfo(as.integer(3)) # special integer notation
+ object contents:[1] 3
+
+ structure of object:
+  int 3
+
+ mode:    numeric 
+ typeof:  integer 
+ class:   integer 
+ > objectInfo(as.character(3)) 
+ object contents:[1] "3"
+
+ structure of object:
+  chr "3"
+
+ mode:    character 
+ typeof:  character 
+ class:   character 
+ > objectInfo(as.numeric("3")) 
+ object contents:[1] 3
+
+ structure of object:
+  num 3
+
+ mode:    numeric 
+ typeof:  double 
+ class:   numeric 
+ > objectInfo(as.numeric("3.141592653")) 
+ object contents:[1] 3.141592653000000012753
+
+ structure of object:
+  num 3.14
+
+ mode:    numeric 
+ typeof:  double 
+ class:   numeric 
+ > 3.14 == 3.141
+ [1] FALSE
+ > objectInfo(as.numeric(pi)) 
+ object contents:[1] 3.141592653589793115998
+
+ structure of object:
+  num 3.14
+
+ mode:    numeric 
+ typeof:  double 
+ class:   numeric 
+ > objectInfo(as.numeric("pi")) 
+ object contents:[1] NA
+
+structure of object:
+ num NA
+
+ mode:    numeric 
+ typeof:  double 
+ class:   numeric 
+ Warning message:
+ In print(x, digits = 22) : NAs introduced by coercion
+ > objectInfo(as.complex(1)) 
+ object contents:[1] 1+0i
+
+ structure of object:
+  cplx 1+0i
+
+ mode:    complex 
+ typeof:  complex 
+ class:   complex 
+ > objectInfo(as.logical(0)) 
+ object contents:[1] FALSE
+
+ structure of object:
+  logi FALSE
+
+ mode:    logical 
+ typeof:  logical 
+ class:   logical 
+ > objectInfo(as.logical(1)) 
+ object contents:[1] TRUE
+
+ structure of object:
+  logi TRUE
+
+ mode:    logical 
+ typeof:  logical 
+ class:   logical 
+ > objectInfo(as.logical(-11)) 
+ object contents:[1] TRUE
+
+ structure of object:
+  logi TRUE
+
+ mode:    logical 
+ typeof:  logical 
+ class:   logical 
+ > # all non-zero is true
+ > objectInfo(as.logical(pi)) 
+ object contents:[1] TRUE
+
+ structure of object:
+  logi TRUE
+
+ mode:    logical 
+ typeof:  logical 
+ class:   logical 
+ > objectInfo(as.logical("pie")) 
+ object contents:[1] NA
+
+ structure of object:
+  logi NA
+
+ mode:    logical 
+ typeof:  logical 
+ class:   logical 
+ > #NA means not available
+ > objectInfo(as.character(pi)) 
+ object contents:[1] "3.14159265358979"
+
+ structure of object:
+  chr "3.14159265358979"
+
+ mode:    character 
+typeof:  character 
+class:   character 
+> objectInfo(Inf) 
+object contents:[1] Inf
+
+structure of object:
+ num Inf
+
+ mode:    numeric 
+ typeof:  double 
+ class:   numeric 
+ > objectInfo(-Inf) 
+ object contents:[1] -Inf
+
+ structure of object:
+  num -Inf
+
+ mode:    numeric 
+ typeof:  double 
+ class:   numeric 
+ > objectInfo(NaN) 
+ object contents:[1] NaN
+
+structure of object:
+ num NaN
+
+ mode:    numeric 
+ typeof:  double 
+ class:   numeric 
+ > # not a number is a numeric
+ > objectInfo(NA) 
+ object contents:[1] NA
+
+ structure of object:
+  logi NA
+
+ mode:    logical 
+ typeof:  logical 
+ class:   logical 
+ > #NA is logical by default
+ > objectInfo(NULL) 
+ object contents:NULL
+
+ structure of object:
+  NULL
+
+ mode:    NULL 
+ typeof:  NULL 
+ class:   NULL 
+ > objectInfo(as.factor("M")) 
+ object contents:[1] M
+ Levels: M
+
+ structure of object:
+  Factor w/ 1 level "M": 1
+
+ mode:    numeric 
+ typeof:  integer 
+ class:   factor 
+
+ attributes:
+ $levels
+ [1] "M"
+
+ $class
+ [1] "factor"
+
+ > objectInfo(Sys.time()) 
+ object contents:[1] "2019-10-28 20:06:33 EDT"
+
+ structure of object:
+  POSIXct[1:1], format: "2019-10-28 20:06:33"
+
+ mode:    numeric 
+ typeof:  double 
+ class:   POSIXct POSIXt 
+
+ attributes:
+ $class
+ [1] "POSIXct" "POSIXt" 
+
+ > objectInfo(letters) 
+ object contents: [1] "a" "b" "c" "d" "e" "f" "g" "h" "i" "j" "k" "l" "m" "n" "o" "p" "q" "r" "s"
+[ 20] "t" "u" "v" "w" "x" "y" "z"
+
+ structure of object:
+  chr [1:26] "a" "b" "c" "d" "e" "f" "g" "h" "i" "j" "k" "l" "m" "n" "o" "p" ...
+
+ mode:    character 
+ typeof:  character 
+ class:   character 
+ > objectInfo(LETTERS) 
+ object contents: [1] "A" "B" "C" "D" "E" "F" "G" "H" "I" "J" "K" "L" "M" "N" "O" "P" "Q" "R" "S"
+ [20] "T" "U" "V" "W" "X" "Y" "Z"
+
+ structure of object:
+  chr [1:26] "A" "B" "C" "D" "E" "F" "G" "H" "I" "J" "K" "L" "M" "N" "O" "P" ...
+
+ mode:    character 
+ typeof:  character 
+ class:   character 
+ > objectInfo(1:4) 
+ object contents:[1] 1 2 3 4
+
+ structure of object:
+  int [1:4] 1 2 3 4
+
+ mode:    numeric 
+ typeof:  integer 
+ class:   integer 
+ > objectInfo(matrix(1:4, nrow=2)) 
+ object contents:     [,1] [,2]
+ [1,]    1    3
+ [2,]    2    4
+
+ structure of object:
+  int [1:2, 1:2] 1 2 3 4
+
+ mode:    numeric 
+ typeof:  integer 
+ class:   matrix 
+
+ attributes:
+ $dim
+ [1] 2 2
+
+ > objectInfo(data.fram(arabic=1:3, roman = c("I", "II", "III"), stringsAsFactors = FALSE)) # this is a data frame letters and LETTERS were 
+ inbuilt characters 
+ object contents:Error in data.fram(arabic = 1:3, roman = c("I", "II", "III"), stringsAsFactors = FALSE) : 
+   could not find function "data.fram"
+ > objectInfo(data.frame(arabic=1:3, roman = c("I", "II", "III"), stringsAsFactors = FALSE)) # this is a data frame letters and LETTERS were 
+ inbuilt characters 
+ object contents:  arabic roman
+ 1      1     I
+ 2      2    II
+ 3      3   III
+
+ structure of object:
+ 'data.frame':	3 obs. of  2 variables:
+  $ arabic: int  1 2 3
+  $ roman : chr  "I" "II" "III"
+
+ attributes:
+ $names
+ [1] "arabic" "roman" 
+
+ $class
+ [1] "data.frame"
+
+ $row.names
+ [1] 1 2 3
+
+ > objectInfo(data.frame(arabic=1:4, roman = c("I", "II", "III"), stringsAsFactors = FALSE)) # this is a data frame letters and LETTERS were 
+ inbuilt characters 
+ object contents:
+  Error in data.frame(arabic = 1:4, roman = c("I", "II", "III"), stringsAsFactors = FALSE) : 
+   arguments imply differing number of rows: 4, 3 
+ > objectInfo(data.frame(arabic=1:7, roman = c("I", "II", "III"), chinese = c("一", "二", "三", "四"))) # this is a data frame letters and 
+ LETTERS were inbuilt characters 
+object contents:
+ Error in data.frame(arabic = 1:7, roman = c("I", "II", "III"), chinese = c("一",  : 
+   arguments imply differing number of rows: 7, 3, 4 
+ > objectInfo( list(arabic = 1:7,
+ +                  roman = c("I", "II", "III"),
+ +                  chinese = c("一", "二", "三", "四")))   # list
+ object contents:$arabic
+ [1] 1 2 3 4 5 6 7
+
+ $roman
+ [1] "I"   "II"  "III"
+
+ $chinese
+ [1] "一" "二" "三" "四"
+
+
+ structure of object:
+ List of 3
+  $ arabic : int [1:7] 1 2 3 4 5 6 7
+  $ roman  : chr [1:3] "I" "II" "III"
+  $ chinese: chr [1:4] "一" "二" "三" "四"
+
+ attributes:
+ $names
+ [1] "arabic"  "roman"   "chinese"
+
+ > objectInfo(3>5)
+ object contents:[1] FALSE
+
+ structure of object:
+  logi FALSE
+
+ mode:    logical 
+ typeof:  logical 
+ class:   logical 
+ > objectInfo(1:6 > 4) #vectorized operation
+ object contents:[1] FALSE FALSE FALSE FALSE  TRUE  TRUE
+
+ structure of object:
+  logi [1:6] FALSE FALSE FALSE FALSE TRUE TRUE
+
+ mode:    logical 
+ typeof:  logical 
+ class:   logical 
+ > # looks at each element in vector and does the operation indvidually
+ > objectInfo(a ~ b) 
+ object contents:a ~ b
+
+ structure of object:
+ Class 'formula'  language a ~ b
+   ..- attr(*, ".Environment")=<environment: R_GlobalEnv> 
+
+ mode:    call 
+ typeof:  language 
+ class:   formula 
+
+ attributes:
+ $class
+ [1] "formula"
+
+ $.Environment
+ <environment: R_GlobalEnv>
+
+ > # This was a forumula, not sure what that is at this stage
+ > objectInfo(objectInfo) 
+ object contents:function(x) {
+     # Function to combine various information items about R objects
+     #
+     # Input: an R object
+     # Value: none - prints information as side-effect
+
+     cat("object contents:")
+     print(x, digits = 22)  # print value at maximal precision
+
+    cat("\nstructure of object:\n")
+    str(x)
+
+    if (! is.list(x)) { # Don't use cat() if x is a list. cat() can't handle lists.
+        cat("\nmode:   ", mode(x), "\n")
+        cat("typeof: ", typeof(x), "\n")
+        cat("class:  ", class(x), "\n")
+    }
+
+    # if the object has attributes, print them too
+    if (! is.null(attributes(x))) {
+        cat("\nattributes:\n")
+        attributes(x)
+    }
+    # Done
+ }
+ <bytecode: 0x7f93e3d528a8>
+
+ structure of object:
+ function (x)  
+  - attr(*, "srcref")= 'srcref' int [1:8] 16 15 40 1 15 1 16 40
+   ..- attr(*, "srcfile")=Classes 'srcfilecopy', 'srcfile' <environment: 0x7f93e6932a50> 
+
+ mode:    function 
+ typeof:  closure 
+ class:   function 
+
+ attributes:
+ $srcref
+ function(x) {
+    # Function to combine various information items about R objects
+    #
+    # Input: an R object
+    # Value: none - prints information as side-effect
+
+    cat("object contents:")
+    print(x, digits = 22)  # print value at maximal precision
+
+    cat("\nstructure of object:\n")
+    str(x)
+
+    if (! is.list(x)) { # Don't use cat() if x is a list. cat() can't handle lists.
+        cat("\nmode:   ", mode(x), "\n")
+        cat("typeof: ", typeof(x), "\n")
+        cat("class:  ", class(x), "\n")
+    }
+
+    # if the object has attributes, print them too
+    if (! is.null(attributes(x))) {
+        cat("\nattributes:\n")
+        attributes(x)
+    }
+    # Done
+ }
+
+ > 
+ > 
+ > 
+ > 
+ > 
+ > 1:2 # this is a vector of integers despite 2 being default a floating point number
+ [1] 1 2
+ > a <- 7
+ > b <- 6:7
+ > str(a)
+  num 7
+ > str(b)
+  int [1:2] 6 7
+ > a == b[2]
+ [1] TRUE
+ > identical(b[2], a)
+ [1] FALSE
+ > c <-7L # This will be an integer
+ > 3L/2L
+ [1] 1.5
+ > 3L/1L
+ [1] 3
+ > identical((3L/1L, 3)
+ Error: unexpected ',' in "identical((3L/1L,"
+ > identical((3L/1L), 3)
+ [1] TRUE
+ > str(c)
+  int 7
+ > identical(b[2], c)
+ [1] TRUE
+ > # Boris 2018
+
+
+
+[http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Objects-Vectors Boris]
+
+====Vectors====
+:Note, Vectors are an ordered list whose elements are of the same type can be created with c() function
+:Note, If the types are not the same turned into most general type, usually character but hierarchy is raw < logical < integer < double < complex < character < list  
+
+:Next I praticed retrieving information from vectors
+
+R Vectors Subsetting by index
+
+
+ > c(1,2.0,"3", TRUE)
+ [1] "1"    "2"    "3"    "TRUE"
+ > f <- c(1,1,3,5,8,13,21)
+ > f
+ [1]  1  1  3  5  8 13 21
+ > lenght(f)
+ Error in lenght(f) : could not find function "lenght"
+ > length(f)
+ [1] 7
+ > myVec <-c(1,1,2,3,5,6,78)
+ > myVec[1]
+ [1] 1
+ > head(myVec,1)
+ [1] 1
+ > myVec[length(myVec)] #uually it would be length minus 1 but the index starts at 1 not 0
+ [1] 78
+ > tail(myVec, 1)
+ [1] 78
+ > # The code made for the built in R function probaly uses the previous method of getting the last element
+ > myVec[1:4]
+ [1] 1 1 2 3
+ > myVec[4:1]
+ [1] 3 2 1 1
+ > seq(from=2, to=6, by=2)
+ [1] 2 4 6
+ > seq(2,6,2)
+ [1] 2 4 6
+ > myVec[seq(2,6,2)]
+ [1] 1 3 6
+ > 5[1]
+ [1] 5
+ > a <- c(1,3,4,1)
+ > myVec[a]
+ [1] 1 2 3 1
+ > ls()
+ [1] "a"          "b"          "c"          "f"          "init"       "myVec"     
+ [7] "objectInfo"
+ > a
+ [1] 1 3 4 1
+ > # like an idex operation gets the 1,3,4 and 1 elements of myVec and prints them
+ > # Boris 2018
+
+
+
+[http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Objects-Vectors Boris]
+
+====More R Vector and Matrix Practice====
+
+
+R Vector and Martix Practice
+
+ > (a <- -(1:4) )
+ [1] -1 -2 -3 -4
+ > myVec[a]
+ [1]  5  6 78
+ > # removed the first 4 elements in myVec, negative indices omit elements
+ > myVec
+ [1]  1  1  2  3  5  6 78
+ > a <- -1:4
+ > a
+ [1] -1  0  1  2  3  4
+ > myVec[-1]
+ [1]  1  2  3  5  6 78
+ > myVec
+ [1]  1  1  2  3  5  6 78
+ > myVec[-((length(myVec)-3):length(myVec))]
+ [1] 1 1 2
+ > #removed the last 4 digits of myVec
+ > 
+ > 
+ > #Subsetting by boolean vectors
+ > myVec > 4
+ [1] FALSE FALSE FALSE FALSE  TRUE  TRUE  TRUE
+ > myVec[myVec > 4]; recovers only the elemnts where this is TRUE
+ [1]  5  6 78
+ Error: unexpected symbol in " recovers only"
+ > myVec[myVec > 4]; #recovers only the elemnts where this is TRUE
+ [1]  5  6 78
+ > (1:20)[c(True, False)]
+ Error: object 'True' not found
+ > (1:20)[c(TRUE, FALSE)]
+  [1]  1  3  5  7  9 11 13 15 17 19
+ > (c(TRUE, FALSE))
+ [1]  TRUE FALSE
+ > (as.numeric(c(TRUE, FALSE)))
+ [1] 1 0
+ > (1)[c(TRUE, FALSE)]
+ [1] 1
+ > (1:3)[c(1,2)]
+ [1] 1 2
+ > (1:20)[c(TRUE, FALSE, TRUE)]
+  [1]  1  3  4  6  7  9 10 12 13 15 16 18 19
+ > # Seems to check in sequnce
+ > 
+ > 
+ > 
+ > #Subbsetting by Name
+ > summary(myVec)["Median"]
+ Median 
+      3 
+ > myVec
+ [1]  1  1  2  3  5  6 78
+ > ?summary
+ > #named elements can be used via index
+ > summary(myVec)[c("Max", "Min")]
+<NA> <NA> 
+          
+ > summary(myVec)[("Max", "Min")]
+ Error: unexpected ',' in "summary(myVec)[("Max","
+ > summary(myVec)[c("Max")]
+ <NA> 
+     
+ > summary(myVec)[("Max", "Median")]
+ Error: unexpected ',' in "summary(myVec)[("Max","
+  > summary(myVec)[c("Max", "Median")]
+  <NA> Median 
+            3 
+ > summary(myVec)[c("Maximum", "Median")]
+   <NA> Median 
+            3 
+ > summary(myVec)["Max":"Median"]
+ Error in "Max":"Median" : NA/NaN argument
+ In addition: Warning messages:
+ 1: In NextMethod() : NAs introduced by coercion
+ 2: In NextMethod() : NAs introduced by coercion
+ > summary(myVec)["Max":"Min"]
+ Error in "Max":"Min" : NA/NaN argument
+ In addition: Warning messages:
+ 1: In NextMethod() : NAs introduced by coercion
+ 2: In NextMethod() : NAs introduced by coercion
+ > summary(myVec)["Max"]
+ <NA> 
+     
+ > summary(myVec)["Median"]
+ Median 
+      3 
+ > summary(myVec)["Max"]
+ <NA> 
+     
+ > summary(myVec)[c("max", "min")]
+ <NA> <NA> 
+          
+ > summary(myVec)[c("Median")]
+ Median 
+      3 
+ > ?"Median"
+ No documentation for ‘Median’ in specified packages and libraries:
+ you could try ‘??Median’
+ > ?Median
+ No documentation for ‘Median’ in specified packages and libraries:
+ you could try ‘??Median’
+ > ??Median
+ > ??"Median"
+ > (myVec)[c("Maximum", "Min")]
+ [1] NA NA
+ > 
+ > 
+ > 
+ > ?"["
+ > summary(myVec)[c("Max.", "Min.")]
+ Max. Min. 
+   78    1 
+ > summary(myVec)
+    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    1.00    1.50    3.00   13.71    5.50   78.00 
+ > length(summary(myVec))
+ [1] 6
+ > summary(myVec)[3]
+ Median 
+      3 
+ > summary(myVec)[c(2,5)]
+ 1st Qu. 3rd Qu. 
+     1.5     5.5 
+ > objectInfo(summery(f))
+ object contents:Error in summery(f) : could not find function "summery"
+ > objectInfo(summery(myVec))
+ object contents:Error in summery(myVec) : could not find function "summery"
+ > objectInfo(summary(f))
+ object contents:                    Min.                  1st Qu.                   Median 
+ 1.000000000000000000000  2.000000000000000000000  5.000000000000000000000 
+                    Mean                  3rd Qu.                     Max. 
+ 7.428570999999999813213 10.500000000000000000000 21.000000000000000000000 
+
+ structure of object:
+  'summaryDefault' Named num [1:6] 1 2 5 7.43 10.5 ...
+  - attr(*, "names")= chr [1:6] "Min." "1st Qu." "Median" "Mean" ...
+
+ mode:    numeric 
+ typeof:  double 
+ class:   summaryDefault table 
+
+ attributes:
+ $names
+ [1] "Min."    "1st Qu." "Median"  "Mean"    "3rd Qu." "Max."   
+
+ $class
+ [1] "summaryDefault" "table"         
+
+ > names(summery(myVec))
+ Error in summery(myVec) : could not find function "summery"
+ > names(summary(myVec))
+ [1] "Min."    "1st Qu." "Median"  "Mean"    "3rd Qu." "Max."   
+ > 
+ > 
+ > 
+ > 
+ > 
+ > #Extending Vectors
+  > (x <- 1:3)
+[1] 1 2 3
+ > length(x)
+ [1] 3
+ > x[4] <-4; x
+ [1] 1 2 3 4
+ > #adding an element to a vector
+ > x[10] <-7
+ > x
+  [1]  1  2  3  4 NA NA NA NA NA  7
+ > (lenght(x))
+ Error in lenght(x) : could not find function "lenght"
+ > (length(x))
+ [1] 10
+ > (x <- x[-(5:9)])
+ [1] 1 2 3 4 7
+ > #removed the NA elements
+ > 
+ > 
+ > 
+ > 
+ > 
+ > #Vectorised Operations which are better than interations
+ > <source lang="rsplus">
+ Error: unexpected '<' in "<"
+ > <source lang="rsplus">
+ Error: unexpected '<' in "<"
+ > myVec <- c(myVec, myVec[length(myVec)-1] + myVec[length(myVec)]) )
+ Error: unexpected ')' in "myVec <- c(myVec, myVec[length(myVec)-1] + myVec[length(myVec)]) )"
+ > ( myVec <- c(myVec, myVec[length(myVec)-1] + myVec[length(myVec)]) )
+ [1]  1  1  2  3  5  6 78 84
+ > ( myVec <- c(myVec, myVec[length(myVec)-1] + myVec[length(myVec)]) )
+ [1]   1   1   2   3   5   6  78  84 162
+ > ( myVec <- c(myVec, myVec[length(myVec)-1] + myVec[length(myVec)]) )
+  [1]   1   1   2   3   5   6  78  84 162 246
+ > ( myVec <- c(myVec, myVec[length(myVec)-1] + myVec[length(myVec)]) )
+  [1]   1   1   2   3   5   6  78  84 162 246 408
+ > ( myVec <- c(myVec, myVec[length(myVec)-1] + myVec[length(myVec)]) )
+  [1]   1   1   2   3   5   6  78  84 162 246 408 654
+ > myVec
+  [1]   1   1   2   3   5   6  78  84 162 246 408 654
+ > myVec + 1
+  [1]   2   2   3   4   6   7  79  85 163 247 409 655
+ > myVec * 2
+  [1]    2    2    4    6   10   12  156  168  324  492  816 1308
+ > log(myVec)
+  [1] 0.0000000 0.0000000 0.6931472 1.0986123 1.6094379 1.7917595 4.3567088
+  [8] 4.4308168 5.0875963 5.5053315 6.0112672 6.4831074
+ > myVec
+  [1]   1   1   2   3   5   6  78  84 162 246 408 654
+ > (a <-myVec[-1])
+  [1]   1   2   3   5   6  78  84 162 246 408 654
+ > (b<- myVec[1:(length(myVec)-1)])
+  [1]   1   1   2   3   5   6  78  84 162 246 408
+ > c<-a/b # golden ration apporimated by ration of two consective fibnacii numbers
+ > c
+  [1]  1.000000  2.000000  1.500000  1.666667  1.200000 13.000000  1.076923
+  [8]  1.928571  1.518519  1.658537  1.602941
+ > abs(c - ((1+sqrt(5))/2))
+  [1]  0.61803399  0.38196601  0.11803399  0.04863268  0.41803399 11.38196601
+  [7]  0.54111091  0.31053744  0.09951547  0.04050260  0.01509281
+ > 
+ > 
+ > 
+ > 
+ > 
+ > 
+ > 
+ > 
+ > #Weird Bugs
+ > x <- 8; sample(6:x)
+ [1] 6 8 7
+ > x <- 7; sample(6:x)
+ [1] 7 6
+ > x <- 6; sample(6:x)  # Oi!
+  [1] 3 1 5 6 2 4
+ > 
+ > # also consider
+ > x <- 6:8; seq(x)
+ [1] 1 2 3
+ > x <- 6:7; seq(x)
+ [1] 1 2
+ > x <- 6:6; seq(x)    # Oi vay!
+ [1] 1 2 3 4 5 6
+ > 
+ > #safe code
+ > safeSample <- function(x, size, ...) {
+ +     # Replace the sample() function to ensure sampling from a single
+ +     # value returns that value.
+ +     # Respect additional arguments if present.
+ +     if (length(x) == 1 && is.numeric(x) && x > 0) {
+ +         if (missing(size)) size <- 1
+ +         return(rep(x, size))
+ +     } else {
+ +         return(sample(x, size, ...))
+ +     }
+ + }
+ > 
+ > #(Boris 2018)
+ > 
+ > 
+ > 
+ > 
+ > 
+ > 
+ > 
+ > #Matrices and higher-dimensional objects
+ > (a<-1:12)
+  [1]  1  2  3  4  5  6  7  8  9 10 11 12
+ > dim(a) <- c(2,6)
+ > a
+      [,1] [,2] [,3] [,4] [,5] [,6]
+ [1,]    1    3    5    7    9   11
+ [2,]    2    4    6    8   10   12
+ > dim(a) <-c(4,3)
+ > a
+      [,1] [,2] [,3]
+ [1,]    1    5    9
+ [2,]    2    6   10
+ [3,]    3    7   11
+ [4,]    4    8   12
+ > dim(a) <-c(2,2,3)
+ > a
+ , , 1
+
+      [,1] [,2]
+ [1,]    1    3
+ [2,]    2    4
+
+ , , 2
+
+     [,1] [,2]
+[1,]    5    7
+[2,]    6    8
+
+, , 3
+
+      [,1] [,2]
+[1,]    9   11
+[2,]   10   12
+
+> dim(a)
+[1] 2 2 3
+> a
+, , 1
+
+     [,1] [,2]
+ [1,]    1    3
+ [2,]    2    4
+
+ , , 2
+
+      [,1] [,2]
+ [1,]    5    7
+ [2,]    6    8
+
+ , , 3
+
+      [,1] [,2]
+ [1,]    9   11
+ [2,]   10   12
+
+ > dim(a)[3]
+ [1] 3
+ > dim(a)[1]== nrow(a)
+ [1] TRUE
+ > ?matrix()
+ > (a<- 1:4)
+ [1] 1 2 3 4
+ > (b<- 5:8)
+ [1] 5 6 7 8
+ > (m1 <- rbind(a,b) )
+   [,1] [,2] [,3] [,4]
+ a    1    2    3    4
+ b    5    6    7    8
+ > (m2 <-cbind(a,b))
+      a b
+ [1,] 1 5
+ [2,] 2 6
+ [3,] 3 7
+ [4,] 4 8
+ > m <-cbind(m2, c = (9:12)) # adds a c column
+ > m
+      a b  c
+ [1,] 1 5  9
+ [2,] 2 6 10
+ [3,] 3 7 11
+ [4,] 4 8 12
+ > m3 <-cbind(m2,m1)
+ Error in cbind(m2, m1) : 
+   number of rows of matrices must match (see arg 2)
+ > m[1,]
+ a b c 
+ 1 5 9 
+ > m[, 2] #2nd column
+ [1] 5 6 7 8
+ > m[3, 2]
+ b 
+ 7 
+ > m[3:4, 1:2]
+      a b
+ [1,] 3 7
+ [2,] 4 8
+ > m
+      a b  c
+ [1,] 1 5  9
+ [2,] 2 6 10
+ [3,] 3 7 11
+ [4,] 4 8 12
+ > #submatrix rows 2-4 and columns 1-2
+ > x<-1:27
+ > dim(x) <-c(3, 3, 3)
+ > x
+ , , 1
+
+      [,1] [,2] [,3]
+ [1,]    1    4    7
+ [2,]    2    5    8
+ [3,]    3    6    9
+
+ , , 2
+
+      [,1] [,2] [,3]
+ [1,]   10   13   16
+ [2,]   11   14   17
+ [3,]   12   15   18
+
+ , , 3
+
+      [,1] [,2] [,3]
+ [1,]   19   22   25
+ [2,]   20   23   26
+ [3,]   21   24   27
+
+ > x[2,1,1]
+ [1] 2
+ > x[1,1,2]
+ [1] 10
+ > x[3,3,3]
+ [1] 27
+
+[http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Objects-Vectors Boris]
+
+=== Conclusion and outlook===
+* This module was an introduction to the structure of how data is represented in R
+*Like Python this language is object-oriented, but has vectors and matrices and you can do vector operations on them without explicit iteration 
+*There were a couple of things that I had to slow down and figure out that made this module take a lot longer than estimated but it was a very good introduction to how things in R work
+* Introduced to summary(), which gives information on elements of the vector, sample(), which creates random elements in a vector from a certain range, vectorized operations
+*Also introduced to typeof, class, mode and objectinfo which does all three at once
+*Other useful functions learned were as.numeric(), identical() and many others
+* This is probably a module worth reviewing as it went over a lot of useful information but overall demonstrated Rs very approachable nature

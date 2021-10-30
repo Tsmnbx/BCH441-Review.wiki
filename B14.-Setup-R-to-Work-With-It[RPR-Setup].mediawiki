@@ -1,0 +1,114 @@
+__TOC__
+
+== Setup R to Work With It[RPR-Setup] ==
+=== Objective ===
+:Set up Rstudio with git, working directories, and a .Rprofile for startup customization
+
+<div class="time-estimate">
+Time estimated: 1.5 h; taken 1.5h; date started: 2019-10-27; date completed: 2019-10-27
+</div>
+
+===Progress===
+
+====Course folder <ref> Steipe (2018) Setup R to work with it http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Setup</ref> ==== 
+: I learned that on a Mac use forward slash "/" in path names for example /Users/Pierette/Documents/
+:Read the [https://support.rstudio.com/hc/en-us/articles/200526207-Using-Projects R Projects] page
+
+====Git Version control====
+:Read about git version control and made sure I installed it from [https://support.rstudio.com/hc/en-us/articles/200532077-Version-Control-with-Git-and-SVN Here] I already had git from previous courses
+
+====Began the task R_Exercise-BasicSetup====
+:Learned about the four areas in Rstudio, the top left is "Script Pane", where you read and write files, the bottom left is the Console for commands, the top right is the "Environmental Pane" which has information on variables
+:and the bottom right has information such as files in the current directory
+:Learned the up arrow and down arrow calls, previous commands, like in the terminal  and the history tab on the Environmental Pane has previous commands, you can double click to get it to show up on the console
+:Learned you can also click inside code in the Script pane and hit <command><enter> and it will run that code in the console
+:Learned when not selecting in the Script pane clicking <command><enter> allows you to step through code
+:Learned you can select a block of code and when hit <command><enter> will run that piece of code in the terminal
+
+:Learned about analyzing R code, learned what the "vector" Sys.Date() + 1 + seq(0, length.out = 5, by = 5) does and that the generic function "Format" knows that the vector is of object shape and deals with it
+:Learned format Is a generic function because it can handle different R objects, "?strptime" gave the formating options for format function
+
+:Learned that you can check if the working directory is set properly using the "list.files()" command and you can see where you are using the "getwd()" command
+:Learned to get into the right directory go to Sessions in the toolbar then Set Working Directory then To Project Directory 
+:Leanred to reopen a recent project go to File then Recent Projects(NOT RECENT FILES!!!)
+
+:Learned about shortcuts parenthesis close automatically when typed in the editor, selecting text and typing quotation mark, single quotation marks, parentheses, square brackets and curly braces auto 
+:Learned newline character indents the following line and when inside a comment adds comment character to the beginning of the next one
+:Learned if you type the first three letters autocomplete will give options that can be selected from using up and down arrows and is not case sensitive 
+
+====Working Directory====
+: Learned that setwd("<working Directory>") sets the directing to work in
+:Learned that pathnames prefixed with ~ home directory, .  current directory and .. for the parent of the current directory
+
+:For the next task I found the parent directory to be "/Users/joshuaefe/Documents/BCH441"
+
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+R commands used for task
+<div class="mw-collapsible-content">
+<source lang="R">
+
+> getwd()
+[1] "/Users/joshuaefe/Documents/BCH441/R_Exercise-BasicSetup"
+> setwd("/Users/joshuaefe/Documents/BCH441")
+> getwd()
+[1] "/Users/joshuaefe/Documents/BCH441"
+> list.files()
+[1] "R_Exercise-BasicSetup"
+
+</source>
+ </div>
+ </div>
+
+
+
+====.Rprofile - startup commands====
+: Opened the .Rprofile in the Script Pane from the file tab in the RStudio file pane to see what it looks like
+
+====The "Workspace"====
+:Learned to never save the workspace as it causes issues, work with explicit instructions not implicit behavior
+:ls() list the contents of the current workspace
+:Went through workspace to understand files and adding and removing objects form the workspace
+
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+R commands used for Workspace practice
+<div class="mw-collapsible-content">
+<source lang="R">
+
+> init()
+> ls()
+[1] "init"       "objectInfo"
+> a <- 3
+> b <- 4
+> c <- sqrt(a^2 +b^2)
+> ls()
+[1] "a"          "b"          "c"          "init"       "objectInfo"
+> save(a, file = "tmp.RData")
+> rm(a)
+> ls()
+[1] "b"          "c"          "init"       "objectInfo"
+> load("tmp.RData")
+> ls()
+[1] "a"          "b"          "c"          "init"       "objectInfo"
+> ?rm
+> save(ls(), file = "tmp.RData")
+Error in save(ls(), file = "tmp.RData") : object ‘ls()’ not found
+> rm(list = ls())
+> ls()
+character(0)
+
+</source>
+ </div>
+ </div>
+
+
+=== Conclusion and outlook===
+
+*In this module I started working with Rstudio and its quite initiative! It has a load of very helpful commands and interesting features such as the ability to highlight code and have only that code run in the console! 
+*Rstudio has four panels that you use to navigate when you are working, along the way through the lesson I picked up some of the R syntax for example whereas in many languages = is assignment it is <- in R 
+* Also R seams to object-oriented and the objects seemed to be referred to as vectors which functions can take
+*I learned about the workspace and current directories and how to navigate projects, overall a wonderful experience and didn't have any trouble going through this one
+
+
+
+== Notes and References ==
+<references /> 

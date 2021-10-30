@@ -73,26 +73,48 @@ Time estimated: 1.5 h; taken 1.5h; date started: 2019-10-27; date completed: 201
 
 :For the next task I found the parent directory to be "/Users/joshuaefe/Documents/BCH441"
 
-<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+
 R commands used for task
-<div class="mw-collapsible-content">
-<source lang="R">
 
-> getwd()
-[1] "/Users/joshuaefe/Documents/BCH441/R_Exercise-BasicSetup"
-> setwd("/Users/joshuaefe/Documents/BCH441")
-> getwd()
-[1] "/Users/joshuaefe/Documents/BCH441"
-> list.files()
-[1] "R_Exercise-BasicSetup"
+ > getwd()
+ [1] "/Users/joshuaefe/Documents/BCH441/R_Exercise-BasicSetup"
+ > setwd("/Users/joshuaefe/Documents/BCH441")
+ > getwd()
+ [1] "/Users/joshuaefe/Documents/BCH441"
+ > list.files()
+ [1] "R_Exercise-BasicSetup"
 
-</source>
- </div>
- </div>
+Professor Steipe examples of Home directory:
+
+ > setwd("~") # Note: ~ is the "tilde" - the squiggly line - not the straight hyphen
+ > getwd()
+ [1] "/Users/steipe"
+
+Relative path: home directory, up one level, then down into chen's home directory)
+
+ > setwd("~/../chen")
+ > getwd()
+ [1] "/Users/chen"
+
+Absolute path: specify the entire string)
+
+ > setwd("/Users/steipe/abc/R_samples")
+ > getwd()
+ [1] "Users/steipe/abc/R_samples"
+:In RStudio you can use the Session → Set Working Directory menu
+
 
 
 
 ====.Rprofile - startup commands====
+
+:.Rprofile is a script that has things you would like to have when R starts up 
+:Outside working directory,other things that can go inot this file are:
+
+:libraries often used
+:constants not automatically defined 
+:functions you want to preload
+
 : Opened the .Rprofile in the Script Pane from the file tab in the RStudio file pane to see what it looks like
 
 ====The "Workspace"====
@@ -102,34 +124,31 @@ R commands used for task
 
 <div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
 R commands used for Workspace practice
-<div class="mw-collapsible-content">
-<source lang="R">
 
-> init()
-> ls()
-[1] "init"       "objectInfo"
-> a <- 3
-> b <- 4
-> c <- sqrt(a^2 +b^2)
-> ls()
-[1] "a"          "b"          "c"          "init"       "objectInfo"
-> save(a, file = "tmp.RData")
-> rm(a)
-> ls()
-[1] "b"          "c"          "init"       "objectInfo"
-> load("tmp.RData")
-> ls()
-[1] "a"          "b"          "c"          "init"       "objectInfo"
-> ?rm
-> save(ls(), file = "tmp.RData")
-Error in save(ls(), file = "tmp.RData") : object ‘ls()’ not found
-> rm(list = ls())
-> ls()
-character(0)
 
-</source>
- </div>
- </div>
+ > init()
+ > ls()
+ [1] "init"       "objectInfo"
+ > a <- 3
+ > b <- 4
+ > c <- sqrt(a^2 +b^2)
+ > ls()
+ [1] "a"          "b"          "c"          "init"       "objectInfo"
+ > save(a, file = "tmp.RData")
+ > rm(a)
+ > ls()
+ [1] "b"          "c"          "init"       "objectInfo"
+ > load("tmp.RData")
+ > ls()
+ [1] "a"          "b"          "c"          "init"       "objectInfo"
+ > ?rm
+ > save(ls(), file = "tmp.RData")
+ Error in save(ls(), file = "tmp.RData") : object ‘ls()’ not found
+ > rm(list = ls())
+ > ls()
+ character(0)
+
+
 
 
 === Conclusion and outlook===
@@ -142,4 +161,5 @@ character(0)
 
 
 == Notes and References ==
+:"Operating systems commonly hide files whose name starts with a period "." from normal directory listings. All files however are displayed in RStudio's File pane. Nevertheless, it is useful to know how to view such files by default. On Macs, you can configure the Finder to show you such "hidden files" by default. To do this: (i) Open a terminal window; (ii) Type: $defaults write com.apple.Finder AppleShowAllFiles YES (iii) Restart the Finder by accessing Force quit (under the Apple menu), selecting the Finder and clicking Relaunch. (iV) If you ever want to revert this, just do the same thing but set the default to NO instead." <ref> Steipe (2018) Setup R to work with it note 5 http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Setup#cite_note-5
 <references /> 

@@ -114,6 +114,8 @@ Absolute path: specify the entire string)
 :libraries often used
 :constants not automatically defined 
 :functions you want to preload
+:For more info run:
+ > ?Startup
 
 : Opened the .Rprofile in the Script Pane from the file tab in the RStudio file pane to see what it looks like
 
@@ -161,5 +163,7 @@ R commands used for Workspace practice
 
 
 == Notes and References ==
-:"Operating systems commonly hide files whose name starts with a period "." from normal directory listings. All files however are displayed in RStudio's File pane. Nevertheless, it is useful to know how to view such files by default. On Macs, you can configure the Finder to show you such "hidden files" by default. To do this: (i) Open a terminal window; (ii) Type: $defaults write com.apple.Finder AppleShowAllFiles YES (iii) Restart the Finder by accessing Force quit (under the Apple menu), selecting the Finder and clicking Relaunch. (iV) If you ever want to revert this, just do the same thing but set the default to NO instead." <ref> Steipe (2018) Setup R to work with it note 5 http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Setup#cite_note-5
+:"Operating systems commonly hide files whose name starts with a period "." from normal directory listings. All files however are displayed in RStudio's File pane. Nevertheless, it is useful to know how to view such files by default. On Macs, you can configure the Finder to show you such "hidden files" by default. To do this: (i) Open a terminal window; (ii) Type: $defaults write com.apple.Finder AppleShowAllFiles YES (iii) Restart the Finder by accessing Force quit (under the Apple menu), selecting the Finder and clicking Relaunch. (iV) If you ever want to revert this, just do the same thing but set the default to NO instead." <ref> Steipe (2018) Setup R to work with it note 5 http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Setup#cite_note-5 </ref>
+
+
 <references /> 

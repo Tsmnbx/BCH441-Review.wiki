@@ -342,6 +342,34 @@ pUC19
  </div>
  </div>
 
+
+: Data frames allow retrieval of all data from a column directly
+: List you need function that iterates over all list elements 
+: lapply(), one of several "apply" functions that does this
+: Example, to get all "ori" elements, try:
+
+ lapply(plasmidDB, function(x) { return(x$ori) })
+
+: To get all sizes from the list and use unlist() to flatten the result, then use min() to find the size of the smallest one
+
+ pUC19 <- list(size=2686, marker="ampicillin", ori="ColE1", accession="L01397", BanI=c(235, 408, 550, 1647) )
+ pACYC184 <- list(size=4245, marker="Tet, Cam", ori="p15A" )
+
+ plasmidDB <- list()
+ plasmidDB[["pUC19"]] <- pUC19
+ plasmidDB[["pACYC184"]] <- pACYC184
+ plasmidDB[["pBR322"]] <- list(size=4361, marker="Amp, Tet", ori="ColE1" )
+ 
+ plasmidDB[["pACYC184"]] # retrieve the entire pACYC184 list
+
+ lapply(plasmidDB, function(x) { return(x$ori) })
+ x <- unlist(lapply(plasmidDB, function(x) { return(x$size) }))
+ min(x)
+ # or, to get the name too ...
+ x[x == min(x)]
+
+
+
 === Conclusion and outlook===
 *This was quite short, lists are very interesting but from the looks of it may have to use list elements to work with data frames
 *In the future understanding how to make list using list() how to add list to a list List[["<newlist>"]] <- newlist or applying things to list lapply(<list>, function(x) { return(x$<object>) }) will be important

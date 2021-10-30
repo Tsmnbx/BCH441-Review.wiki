@@ -176,6 +176,10 @@ R commands used in varaibles practice
 
 === Conclusion and outlook===
 *In this module we became familiar with the various operations which for the most part are the same or similar to other languages
-*The exponent operation is ^ instead of ** and there is an operation called integre division (%/%) as it appears R does not have different number types like long, float or in
+*The exponent operation is ^ instead of ** and there is an operation called integer division (%/%) as it appears R does not have different number types like long, float or in
 *The TRUE and FALSE are the boolean variables and & and | are the and or respectively, the <- and -> are the assignment variables
 *The one thing that seemed kind of funky was in the operations practice you get sub solutions for the FALSE and TRUE statements, but this will probably become clearer as I move through the modules
+
+===Notes and References===
+
+<references /> 

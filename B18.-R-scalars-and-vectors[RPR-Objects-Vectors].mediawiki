@@ -1060,3 +1060,7 @@ R Vector and Martix Practice
 *Also introduced to typeof, class, mode and objectinfo which does all three at once
 *Other useful functions learned were as.numeric(), identical() and many others
 * This is probably a module worth reviewing as it went over a lot of useful information but overall demonstrated Rs very approachable nature
+
+
+== Notes and References ==
+<references /> 

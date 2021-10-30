@@ -43,13 +43,13 @@ R commands used in this task
  > ?dput
  > ?head
  > apropos("med")
-[1] ".rs.emptyNamedList"     ".rs.getThemeDirFromUrl" ".rs.namedVectorAsList" 
-[4] "elNamed"                "elNamed<-"              "median"                
-[7] "median.default"         "medpolish"              "runmed"                
+ [1] ".rs.emptyNamedList"     ".rs.getThemeDirFromUrl" ".rs.namedVectorAsList" 
+ [4] "elNamed"                "elNamed<-"              "median"                
+ [7] "median.default"         "medpolish"              "runmed"                
  > apropos("MED")
-[1] ".rs.emptyNamedList"     ".rs.getThemeDirFromUrl" ".rs.namedVectorAsList" 
-[4] "elNamed"                "elNamed<-"              "median"                
-[7] "median.default"         "medpolish"              "runmed"  
+ [1] ".rs.emptyNamedList"     ".rs.getThemeDirFromUrl" ".rs.namedVectorAsList" 
+ [4] "elNamed"                "elNamed<-"              "median"                
+ [7] "median.default"         "medpolish"              "runmed"  
 
 
 

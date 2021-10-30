@@ -1,6 +1,6 @@
 __TOC__
 
-== 2.4 Console and Scripts[RPR-Console]==
+==Console and Scripts[RPR-Console]==
 
 ===Objective===
 :Learn how to work with scripts and in the console and understand why we should work with scripts.

@@ -46,7 +46,11 @@ Time estimated: 0.5 h; taken  0.5 h; date started: 2019-10-24; date completed: 2
 :Complex software uses other software: libraries for graphics, numerical methods, or security these libraries are "dependencies" of the code :Dependencies often need a specific version to work with particular software
 :Especially when code needs to be compiled from source because it is not available as a pre-compiled bundle
 :Dependencies need to be updated in very specific ways, Package managers are programs that have validated recipes on how to install, maintain and update software
-:Version control, such as Git, programming languages such as Python or R and finally LaTeX, which although you can download, you can use [https://www.overleaf.com/ Overleaf] and [http://detexify.kirelabs.org/classify.html detexify] to help you write LeTeX
+:Version control, such as Git to document when and what changes are made and return to previous versions, programming languages such as Python or R and finally LaTeX, which although you can download, you can use [https://www.overleaf.com/ Overleaf] and [http://detexify.kirelabs.org/classify.html detexify] to help you write LeTeX
+:Instructions for downloading [https://www.latex-project.org/get/ LeTex]
+:Programming languages you should have on your computer ar R, Rstudio, C, C++, Java, Python and a [IDE https://en.wikipedia.org/wiki/Integrated_development_environment]
+
+:[https://www.benjack.io/2016/01/02/el-capitan-biocomputing.html Guide to Configuring OS X system]
 
 === Conclusion and outlook=== 
 

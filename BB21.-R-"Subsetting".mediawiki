@@ -1,0 +1,1141 @@
+== 2.10 Subsetting and filtering R objects[RPR-Subsetting]==
+
+
+__TOC__
+#
+
+===Objective===
+:To understand the concepts behind subsetting principles and to practice employing them on data
+
+<div class="time-estimate">
+Time estimated:  0.5h; taken 1h; date started: 2019-10-30; date completed: 2019-10-30
+</div>
+
+===Progress===
+
+===Progress===
+
+;Subletting Learning
+:Learned some more about subletting
+
+;Notes
+:[ ] extracts elemrnts in the brakets
+:[[ ]] extracts one element
+:$ extracts an element from its name
+
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+R Subletting
+<div class="mw-collapsible-content">
+<source lang="R">
+
+> objectInfo(plasmidDB)
+object contents:Error in print(x, digits = 22) : object 'plasmidDB' not found
+> objectInfo(plasmidData)
+object contents:Error in print(x, digits = 22) : object 'plasmidData' not found
+> (plasmidData <-read.table("plasmidData.tsv", sep="\t", header=TRUE, stringsAsFactors = FALSE))
+      Name Size   Marker   Ori                                         Sites
+1    pUC19 2686      Amp ColE1 EcoRI, SacI, SmaI, BamHI, XbaI, PstI, HindIII
+2   pBR322 4361 Amp, Tet ColE1                          EcoRI, ClaI, HindIII
+3 pACYC184 4245 Tet, Cam  p15A                                 ClaI, HindIII
+> ?"["
+> #[ ] extracts 1 or more elements
+> #[[ ]] extracts single element
+> # $ extracts a single named element
+> plasmid[1, ]
+Error: object 'plasmid' not found
+> (plasmidData[1,])
+   Name Size Marker   Ori                                         Sites
+1 pUC19 2686    Amp ColE1 EcoRI, SacI, SmaI, BamHI, XbaI, PstI, HindIII
+> (plasmidData[2,])
+    Name Size   Marker   Ori                Sites
+2 pBR322 4361 Amp, Tet ColE1 EcoRI, ClaI, HindIII
+> (plasmidData[c(1,2),]
++ )
+    Name Size   Marker   Ori                                         Sites
+1  pUC19 2686      Amp ColE1 EcoRI, SacI, SmaI, BamHI, XbaI, PstI, HindIII
+2 pBR322 4361 Amp, Tet ColE1                          EcoRI, ClaI, HindIII
+> (plasmidData[c(3,1),])
+      Name Size   Marker   Ori                                         Sites
+3 pACYC184 4245 Tet, Cam  p15A                                 ClaI, HindIII
+1    pUC19 2686      Amp ColE1 EcoRI, SacI, SmaI, BamHI, XbaI, PstI, HindIII
+> (plasmidData[c(1,2,1,2,1,2),])
+      Name Size   Marker   Ori                                         Sites
+1    pUC19 2686      Amp ColE1 EcoRI, SacI, SmaI, BamHI, XbaI, PstI, HindIII
+2   pBR322 4361 Amp, Tet ColE1                          EcoRI, ClaI, HindIII
+1.1  pUC19 2686      Amp ColE1 EcoRI, SacI, SmaI, BamHI, XbaI, PstI, HindIII
+2.1 pBR322 4361 Amp, Tet ColE1                          EcoRI, ClaI, HindIII
+1.2  pUC19 2686      Amp ColE1 EcoRI, SacI, SmaI, BamHI, XbaI, PstI, HindIII
+2.2 pBR322 4361 Amp, Tet ColE1                          EcoRI, ClaI, HindIII
+> (plasmidData[, 2]
++ )
+[1] 2686 4361 4245
+> (plasmidData[, "Name"])
+[1] "pUC19"    "pBR322"   "pACYC184"
+> plasmidData$Name
+[1] "pUC19"    "pBR322"   "pACYC184"
+> 
+> 
+> 
+> plasmidData$Name[plasmidData$Ori != "ColE1"]
+[1] "pACYC184"
+> # logic expression check elements of plasmidData see if statement is true or false
+> plasmidData$Size > 3000
+[1] FALSE  TRUE  TRUE
+> plasmidData$Name > [plasmidData$Size>3000]
+Error: unexpected '[' in "plasmidData$Name > ["
+> plasmidData$Name[plasmidData$Size>3000]
+[1] "pBR322"   "pACYC184"
+> #can order elements based of a value
+> order(plasmidData$Size)
+[1] 1 3 2
+> plasmidData[order(plasmidData$Size), ]
+      Name Size   Marker   Ori                                         Sites
+1    pUC19 2686      Amp ColE1 EcoRI, SacI, SmaI, BamHI, XbaI, PstI, HindIII
+3 pACYC184 4245 Tet, Cam  p15A                                 ClaI, HindIII
+2   pBR322 4361 Amp, Tet ColE1                          EcoRI, ClaI, HindIII
+> grep("Tet", plasmidData$Marker)
+[1] 2 3
+> plasmidData[grep("Tet", plasmidData$Marker), ]
+      Name Size   Marker   Ori                Sites
+2   pBR322 4361 Amp, Tet ColE1 EcoRI, ClaI, HindIII
+3 pACYC184 4245 Tet, Cam  p15A        ClaI, HindIII
+> plasmidData[grep("Tet", plasmidData$Marker), "Ori"]
+[1] "ColE1" "p15A" 
+> 
+> 
+> 
+> 
+> (x <- sample(1:10))
+ [1]  4  2  6  5  7  3  8 10  1  9
+> x[4] <- 99
+> x
+ [1]  4  2  6 99  7  3  8 10  1  9
+> (x <- x[order(x)])
+ [1]  1  2  3  4  6  7  8  9 10 99
+
+</source>
+ </div>
+ </div>
+
+
+;SubsettingPractice.R
+:Practiced subsetting
+
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+R subsetting
+<div class="mw-collapsible-content">
+<source lang="R">
+ [976]  976  977  978  979  980  981  982  983  984  985  986  987  988  989  990
+ [991]  991  992  993  994  995  996  997  998  999 1000
+ [ reached getOption("max.print") -- omitted 341 entries ]
+
+$class
+[1] "data.frame"
+
+> for (i in 2:ncol(LPSdat)) { # convert number columns to numeric
++   LPSdat[,i] <- as.numeric(LPSdat[ ,i])
++ }
+> # confirm
+> head(LPSdat)
+   genes B.ctrl B.LPS MF.ctrl MF.LPS NK.ctrl NK.LPS Mo.ctrl Mo.LPS pDC.ctrl
+1   Cd69  -12.9 -10.5   -13.1  -11.6   -12.9   -9.5   -13.1  -10.6    -13.3
+2 Cxcl10  -11.4  -8.5   -10.9   -6.0   -12.0   -6.1   -12.0   -6.4    -10.9
+3  Ifi47  -12.1  -8.9   -11.9   -9.8   -11.6   -8.8   -12.1   -9.1    -12.2
+4  Ifit2  -12.8  -9.8   -12.8   -8.9   -13.3  -10.5   -12.9   -8.9    -13.0
+5  Ifit3  -12.6  -7.9   -12.0   -9.2   -12.9   -9.1   -12.5   -8.5    -12.8
+6   Igtp  -12.3  -9.5   -12.1   -9.6   -11.7   -8.9   -12.3  -10.1    -12.1
+  pDC.LPS DC1.ctrl DC1.LPS DC2.ctrl DC2.LPS cluster
+1   -10.3    -13.2   -10.7    -13.1   -10.8       1
+2    -7.5    -12.4    -6.4    -11.6    -5.9       1
+3    -9.1    -12.3   -10.0    -12.2    -9.1       1
+4    -9.6    -12.9    -9.0    -12.9    -8.8       1
+5   -10.8    -12.7   -10.7    -12.4    -7.8       1
+6    -9.3    -12.5   -10.4    -12.6    -9.9       1
+> str(LPSdat)
+'data.frame':	1341 obs. of  16 variables:
+ $ genes   : chr  "Cd69" "Cxcl10" "Ifi47" "Ifit2" ...
+ $ B.ctrl  : num  -12.9 -11.4 -12.1 -12.8 -12.6 -12.3 -11.9 -12.1 -12 -12.1 ...
+ $ B.LPS   : num  -10.5 -8.5 -8.9 -9.8 -7.9 -9.5 -9.4 -8.9 -9.1 -9.7 ...
+ $ MF.ctrl : num  -13.1 -10.9 -11.9 -12.8 -12 -12.1 -10.4 -12.8 -11.7 -12.9 ...
+ $ MF.LPS  : num  -11.6 -6 -9.8 -8.9 -9.2 -9.6 -9.1 -9.5 -8.3 -10.8 ...
+ $ NK.ctrl : num  -12.9 -12 -11.6 -13.3 -12.9 -11.7 -12.2 -12.2 -12 -12.9 ...
+ $ NK.LPS  : num  -9.5 -6.1 -8.8 -10.5 -9.1 -8.9 -9.5 -9.5 -8.4 -9.9 ...
+ $ Mo.ctrl : num  -13.1 -12 -12.1 -12.9 -12.5 -12.3 -11.5 -12.3 -12 -12.2 ...
+ $ Mo.LPS  : num  -10.6 -6.4 -9.1 -8.9 -8.5 -10.1 -9 -9.7 -8.5 -10 ...
+ $ pDC.ctrl: num  -13.3 -10.9 -12.2 -13 -12.8 -12.1 -10 -12.2 -11 -12.4 ...
+ $ pDC.LPS : num  -10.3 -7.5 -9.1 -9.6 -10.8 -9.3 -8.1 -9.4 -8.6 -10.4 ...
+ $ DC1.ctrl: num  -13.2 -12.4 -12.3 -12.9 -12.7 -12.5 -11.8 -12.2 -12.4 -12.6 ...
+ $ DC1.LPS : num  -10.7 -6.4 -10 -9 -10.7 -10.4 -8.2 -9.5 -8.9 -10.5 ...
+ $ DC2.ctrl: num  -13.1 -11.6 -12.2 -12.9 -12.4 -12.6 -11.6 -12.2 -11.9 -12.2 ...
+ $ DC2.LPS : num  -10.8 -5.9 -9.1 -8.8 -7.8 -9.9 -8.4 -9.6 -8.1 -9.1 ...
+ $ cluster : num  1 1 1 1 1 1 1 1 1 1 ...
+> LPSdat[[1:10],[1:2]]
+Error: unexpected ',' in "LPSdat[[1:10],"
+> LPSdat[[1:10],2]
+Error: unexpected ',' in "LPSdat[[1:10],"
+> LPSdat[(1:10),(1:2)]
+    genes B.ctrl
+1    Cd69  -12.9
+2  Cxcl10  -11.4
+3   Ifi47  -12.1
+4   Ifit2  -12.8
+5   Ifit3  -12.6
+6    Igtp  -12.3
+7    Irf7  -11.9
+8   Irgm1  -12.1
+9   Isg15  -12.0
+10  Isg20  -12.1
+> LPSdat[1:10, 1:2]
+    genes B.ctrl
+1    Cd69  -12.9
+2  Cxcl10  -11.4
+3   Ifi47  -12.1
+4   Ifit2  -12.8
+5   Ifit3  -12.6
+6    Igtp  -12.3
+7    Irf7  -11.9
+8   Irgm1  -12.1
+9   Isg15  -12.0
+10  Isg20  -12.1
+> LPSdat[10:1, 1:2]
+    genes B.ctrl
+10  Isg20  -12.1
+9   Isg15  -12.0
+8   Irgm1  -12.1
+7    Irf7  -11.9
+6    Igtp  -12.3
+5   Ifit3  -12.6
+4   Ifit2  -12.8
+3   Ifi47  -12.1
+2  Cxcl10  -11.4
+1    Cd69  -12.9
+> LPSdat[(10:1:-3), 1:2]
+Error in xj[i] : only 0's may be mixed with negative subscripts
+In addition: Warning message:
+In 10:1:-3 : numerical expression has 10 elements: only the first used
+> (LPSdat[(10:1), 1:2])[-3, ]
+    genes B.ctrl
+10  Isg20  -12.1
+9   Isg15  -12.0
+7    Irf7  -11.9
+6    Igtp  -12.3
+5   Ifit3  -12.6
+4   Ifit2  -12.8
+3   Ifi47  -12.1
+2  Cxcl10  -11.4
+1    Cd69  -12.9
+> (LPSdat[sample(1:10), 1:2])
+    genes B.ctrl
+5   Ifit3  -12.6
+8   Irgm1  -12.1
+9   Isg15  -12.0
+2  Cxcl10  -11.4
+4   Ifit2  -12.8
+10  Isg20  -12.1
+3   Ifi47  -12.1
+7    Irf7  -11.9
+1    Cd69  -12.9
+6    Igtp  -12.3
+> (LPSdat[order(1:10), 2])
+ [1] -12.9 -11.4 -12.1 -12.8 -12.6 -12.3 -11.9 -12.1 -12.0 -12.1
+> LPSdat[1:10,2]
+ [1] -12.9 -11.4 -12.1 -12.8 -12.6 -12.3 -11.9 -12.1 -12.0 -12.1
+> order(LPSdat[1:10,2])
+ [1]  1  4  5  6  3  8 10  9  7  2
+> LPSdat[order(LPSdat[1:10,2]), 1:2]
+    genes B.ctrl
+1    Cd69  -12.9
+4   Ifit2  -12.8
+5   Ifit3  -12.6
+6    Igtp  -12.3
+3   Ifi47  -12.1
+8   Irgm1  -12.1
+10  Isg20  -12.1
+9   Isg15  -12.0
+7    Irf7  -11.9
+2  Cxcl10  -11.4
+> LPSdat[1:10, "MO.LPS"]
+NULL
+> LPSdat[1:10, "Mo.LPS"]   # two possibilities
+ [1] -10.6  -6.4  -9.1  -8.9  -8.5 -10.1  -9.0  -9.7  -8.5 -10.0
+> LPSdat$Mo.LPS[1:10]      # I prefer this one
+ [1] -10.6  -6.4  -9.1  -8.9  -8.5 -10.1  -9.0  -9.7  -8.5 -10.0
+> LPSdat[1:10, "Mo.LPS", "Mo.ctrl"]
+Error in drop && length(x) == 1L : invalid 'x' type in 'x && y'
+> LPSdat[1:10, "Mo.LPS" | "Mo.ctrl"]
+Error in "Mo.LPS" | "Mo.ctrl" : 
+  operations are possible only for numeric, logical or complex types
+> LPSdat[1:10, c("Mo.LPS" , "Mo.ctrl")]
+   Mo.LPS Mo.ctrl
+1   -10.6   -13.1
+2    -6.4   -12.0
+3    -9.1   -12.1
+4    -8.9   -12.9
+5    -8.5   -12.5
+6   -10.1   -12.3
+7    -9.0   -11.5
+8    -9.7   -12.3
+9    -8.5   -12.0
+10  -10.0   -12.2
+> LPSdat$genes
+   [1] "Cd69"                            "Cxcl10"                         
+   [3] "Ifi47"                           "Ifit2"                          
+   [5] "Ifit3"                           "Igtp"                           
+   [7] "Irf7"                            "Irgm1"                          
+   [9] "Isg15"                           "Isg20"                          
+  [11] "Mx1"                             "Mx2"                            
+  [13] "Oasl1"                           "Parp14"                         
+  [15] "Rsad2"                           "Usp18"                          
+  [17] "I830012O16Rik"                   "Ifit1"                          
+  [19] "Amica1"                          "Arf4"                           
+  [21] "Batf"                            "BC006779"                       
+  [23] "Bcl3"                            "Ccnd2"                          
+  [25] "Ccnl1"                           "Cited2"                         
+  [27] "CYL2"                            "Daxx"                           
+  [29] "Dck"                             "Ddx58"                          
+  [31] "Dtx3l"                           "Elf1"                           
+  [33] "Etnk1"                           "Gbp2"                           
+  [35] "Gm12250"                         "Gm14446"                        
+  [37] "Gm4902"                          "Gm6907_Setdb2"                  
+  [39] "Gramd3"                          "Ifi203"                         
+  [41] "Ifi35"                           "Irf1"                           
+  [43] "Lgals3bp"                        "Lgals9"                         
+  [45] "Mndal"                           "Ms4a4c"                         
+  [47] "Mxd1"                            "Myd88"                          
+  [49] "Nmi"                             "Oas2"                           
+  [51] "Oas3"                            "Parp9"                          
+  [53] "Peli1"                           "Phf11"                          
+  [55] "Phip"                            "Plscr1"                         
+  [57] "Pml"                             "Ppa1"                           
+  [59] "Rpl23"                           "Samhd1"                         
+  [61] "Serpina3f"                       "Setdb2"                         
+  [63] "Slfn5"                           "Slfn8"                          
+  [65] "Snx2"                            "Socs1"                          
+  [67] "Sp100"                           "Sp110"                          
+  [69] "Sp140"                           "Stat2"                          
+  [71] "Stat3"                           "Tagap"                          
+  [73] "Tmem173"                         "Tor3a"                          
+  [75] "Tpst1"                           "Trim25"                         
+  [77] "Trim34a"                         "Xaf1"                           
+  [79] "Zbp1"                            "AK035387"                       
+  [81] "AK145253"                        "B4galt5"                        
+  [83] "Gbp4"                            "Slc25a22"                       
+  [85] "Slfn1"                           "Iigp1"                          
+  [87] "Rilpl1"                          "Pydc3"                          
+  [89] "AI607873"                        "AK137525"                       
+  [91] "Atf3"                            "Bcl2a1a"                        
+  [93] "Bcl2a1b"                         "Ccrl2"                          
+  [95] "Cd274"                           "Cd40"                           
+  [97] "Cdkn1a"                          "Cflar"                          
+  [99] "Clic4"                           "Cmpk2"                          
+ [101] "Cxcl11"                          "D14Ertd668e_Phf11"              
+ [103] "Dusp2"                           "Etv3"                           
+ [105] "Fam26f"                          "Gadd45b"                        
+ [107] "Icam1"                           "Ifi204"                         
+ [109] "Il15"                            "Il15ra"                         
+ [111] "Il27"                            "Lilrb4"                         
+ [113] "Marcksl1"                        "Mnda"                           
+ [115] "Mt1"                             "Mt2"                            
+ [117] "Nfkbia"                          "Oasl2"                          
+ [119] "Pik3r5"                          "Plek"                           
+ [121] "Rab8B_Rab8b"                     "Rgs1"                           
+ [123] "Rnf213"                          "Rtp4"                           
+ [125] "Samsn1"                          "Serpina3g"                      
+ [127] "Slfn2"                           "Socs3"                          
+ [129] "Srgn"                            "Tnf"                            
+ [131] "Tnfaip3"                         "Trex1_Atrip"                    
+ [133] "Znfx1"                           "5730508B09Rik"                  
+ [135] "Gbp5"                            "Ifih1"                          
+ [137] "Acta1"                           "AK195420"                       
+ [139] "AK202078"                        "AK210533"                       
+ [141] "Alox5ap"                         "Asb2"                           
+ [143] "Atpase6"                         "Bmyc"                           
+ [145] "Casp6"                           "Chka"                           
+ [147] "DQ693239"                        "EF437368"                       
+ [149] "Fam105a"                         "Fgd2"                           
+ [151] "Flt3"                            "Gm4987"                         
+ [153] "Gng10"                           "Gpsm3"                          
+ [155] "H2-DMa"                          "H3f3a"                          
+ [157] "Havcr2"                          "Hspa1a"                         
+ [159] "Hspa1b"                          "Ifngr1"                         
+ [161] "Mapk14"                          "Marveld1"                       
+ [163] "Mbp"                             "Mdp1"                           
+ [165] "Mycl1"                           "Myo1f"                          
+ [167] "Naga"                            "P2ry6"                          
+ [169] "Plekho1"                         "Ptma"                           
+ [171] "Rpl26"                           "Rpl3"                           
+ [173] "Rps20"                           "Rps21"                          
+ [175] "Rps24"                           "Rps8"                           
+ [177] "Rpsa"                            "Slc38a2"                        
+ [179] "Slc46a3"                         "Snord55"                        
+ [181] "Spint1"                          "Tnfaip8l2"                      
+ [183] "Tpt1"                            "Zfp385a"                        
+ [185] "Tlr11"                           "1810033B17Rik"                  
+ [187] "Aebp2"                           "Anxa3"                          
+ [189] "Asprv1"                          "Avpi1"                          
+ [191] "Cacnb3"                          "Ccl22"                          
+ [193] "Ccnd1"                           "Ccr7"                           
+ [195] "Cd209a"                          "Cd63"                           
+ [197] "Cdc42ep3"                        "Cyp4f16"                        
+ [199] "D930015E06Rik"                   "Eno3"                           
+ [201] "Ffar2"                           "Flnb"                           
+ [203] "Fscn1"                           "Gsn"                            
+ [205] "H2-Eb1"                          "Haus8"                          
+ [207] "Icosl"                           "Ifi30"                          
+ [209] "Ifitm1"                          "Ifitm6"                         
+ [211] "Il4i1"                           "Mdh2"                           
+ [213] "Mreg"                            "Nudt17"                         
+ [215] "Plxnc1"                          "Pmaip1"                         
+ [217] "Ppp1r14a"                        "Prnp"                           
+ [219] "Relb"                            "Rogdi"                          
+ [221] "rp58"                            "Rtn1"                           
+ [223] "S100a4"                          "S100a6"                         
+ [225] "Socs2"                           "Tbc1d4"                         
+ [227] "Tmem123"                         "Tmem176a"                       
+ [229] "Tmem176b"                        "Tspan3"                         
+ [231] "Sucnr1"                          "5031414D18Rik"                  
+ [233] "A430084P05Rik"                   "A530023O14Rik"                  
+ [235] "A530064D06Rik"                   "Acadl"                          
+ [237] "Aldh1b1"                         "Apaf1"                          
+ [239] "Atp1b3"                          "Atp6v0a1"                       
+ [241] "Atp6v0a2"                        "Basp1"                          
+ [243] "Baz1a"                           "BC037703"                       
+ [245] "Bcl2l11"                         "Birc2"                          
+ [247] "Birc3"                           "Btla"                           
+ [249] "Cd83"                            "Cd86"                           
+ [251] "Cdk14"                           "Chd7"                           
+ [253] "Cldnd1"                          "Csf2rb"                         
+ [255] "Ddx60"                           "Etv6"                           
+ [257] "Fam82a2"                         "Fgl2"                           
+ [259] "Foxp4"                           "Ggta1"                          
+ [261] "Gpr120"                          "Gyg"                            
+ [263] "Gypc"                            "Hsh2d"                          
+ [265] "Il10ra"                          "Il21r"                          
+ [267] "Ildr1"                           "Jak2"                           
+ [269] "Klf6"                            "Kmo"                            
+ [271] "Laptm4b"                         "Lima1"                          
+ [273] "Litaf"                           "Lrrk1"                          
+ [275] "M6pr"                            "Malat1"                         
+ [277] "March5"                          "Mina"                           
+ [279] "Mkrn1"                           "Mtmr14"                         
+ [281] "Nabp1"                           "Ncoa7"                          
+ [283] "Ndrg1"                           "Net1"                           
+ [285] "Nono"                            "Nt5c3"                          
+ [287] "P2ry14"                          "Parp12"                         
+ [289] "Pde1b"                           "Pdia3"                          
+ [291] "Pfkfb3"                          "Pim1"                           
+ [293] "Ppp1r11"                         "Prkx"                           
+ [295] "Pttg1"                           "Rab21"                          
+ [297] "Rap2a"                           "Rasa4"                          
+ [299] "Rfc3"                            "Rnf19b"                         
+ [301] "Rnf4"                            "Rras2"                          
+ [303] "Sap30"                           "Slamf7"                         
+ [305] "Snord47"                         "Spop"                           
+ [307] "Srsf5"                           "Stat5a"                         
+ [309] "Stx11"                           "Stxbp3a"                        
+ [311] "Tbc1d8"                          "Tet2"                           
+ [313] "Tle3"                            "Tmem131"                        
+ [315] "Tmem184b"                        "Tor1aip2"                       
+ [317] "Traf1"                           "Trim35"                         
+ [319] "Ube2l6"                          "Zc3h12d"                        
+ [321] "Zc3h7a"                          "3110043O21Rik"                  
+ [323] "Abtb2"                           "Aff1"                           
+ [325] "AK005856"                        "Armcx6"                         
+ [327] "Clec9a"                          "Ehd4"                           
+ [329] "Fbxw17"                          "Frmd4a"                         
+ [331] "Galnt7"                          "Glipr2"                         
+ [333] "Jdp2"                            "Lmnb1"                          
+ [335] "Procr"                           "Rab41"                          
+ [337] "Sct"                             "Sult1a1"                        
+ [339] "Trim56"                          "Wdr37"                          
+ [341] "Zfyve26"                         "Apol10b"                        
+ [343] "Batf2"                           "Ifi44"                          
+ [345] "5430435G22Rik_Rab7b"             "Adam8"                          
+ [347] "Anpep"                           "Apob48r"                        
+ [349] "Apol7c"                          "Arhgap22"                       
+ [351] "Atpif1"                          "Batf3"                          
+ [353] "Bcl2l14"                         "Ckb"                            
+ [355] "Cln3"                            "Crip1"                          
+ [357] "Cst3"                            "Cxcl16"                         
+ [359] "Cxcl9"                           "Dnase1l3"                       
+ [361] "Ece1"                            "Fnbp1"                          
+ [363] "Gatm"                            "Gm2a"                           
+ [365] "Gm8221"                          "Gusb"                           
+ [367] "H2-Ab1"                          "Id2"                            
+ [369] "Ifi205"                          "Lars2"                          
+ [371] "Lgals3"                          "N4bp2l1"                        
+ [373] "Naaa"                            "Obfc2a"                         
+ [375] "Olfm1"                           "Pdia5"                          
+ [377] "Plbd1"                           "Ppt1"                           
+ [379] "Rab43"                           "S100a11"                        
+ [381] "Sh3bp1"                          "Slamf8"                         
+ [383] "Slc24a6"                         "Tnni2"                          
+ [385] "Wdfy4"                           "4930572J05Rik"                  
+ [387] "Aacs"                            "Abhd6"                          
+ [389] "Adam11"                          "Adam19"                         
+ [391] "Adipor2"                         "Adpgk"                          
+ [393] "Adssl1"                          "Ahnak"                          
+ [395] "AK088743"                        "AK138691"                       
+ [397] "Apod"                            "Arhgap17"                       
+ [399] "Atp2a1"                          "Atp6v1d"                        
+ [401] "Bat1a_H2-Q6"                     "Bcl11a"                         
+ [403] "Calcoco1"                        "Card11"                         
+ [405] "Ccdc162"                         "Ccdc23"                         
+ [407] "Cd164"                           "Cd180"                          
+ [409] "Cd8a"                            "Cdh1"                           
+ [411] "Chdh"                            "Chst12"                         
+ [413] "Cib1"                            "Cmtm7"                          
+ [415] "Cnpy2"                           "Cpne2"                          
+ [417] "Crkr"                            "Csda"                           
+ [419] "Ctsh"                            "Cxxc5"                          
+ [421] "Cyth4"                           "Dap"                            
+ [423] "Ddr1"                            "Dnajb9"                         
+ [425] "Dntt"                            "Edem2"                          
+ [427] "Eepd1"                           "Emp3"                           
+ [429] "Evi2a"                           "Fam108a"                        
+ [431] "Fam108b"                         "Fam110a"                        
+ [433] "Fam125a"                         "Fam129c"                        
+ [435] "Fam169b"                         "Foxred2"                        
+ [437] "Fyn"                             "Gcom1"                          
+ [439] "Glipr1"                          "Gm12253"                        
+ [441] "Gnas"                            "Gpr171"                         
+ [443] "Gpx4"                            "Grhpr"                          
+ [445] "H2-T23"                          "Havcr1"                         
+ [447] "Hgfl"                            "Hivep3_mKIAA1555"               
+ [449] "Hs3st1"                          "Hsd11b1"                        
+ [451] "Hsp90b1"                         "Ifi27l2a"                       
+ [453] "Ifnar2"                          "Il11ra1"                        
+ [455] "Inpp5b"                          "Khk"                            
+ [457] "Klk1b5"                          "Lair1"                          
+ [459] "Ldlrad3"                         "Lefty1"                         
+ [461] "Lifr"                            "Lmo2"                           
+ [463] "Lrp8"                            "Lrrc16a"                        
+ [465] "Ly6k"                            "Mbd3"                           
+ [467] "mDj11_Dnajc7"                    "Mgat1"                          
+ [469] "Mpeg1"                           "Nceh1"                          
+ [471] "Ncf1"                            "Nckipsd"                        
+ [473] "Nxf1"                            "Orai3"                          
+ [475] "Pafah1b3"                        "Pdlim1"                         
+ [477] "Pdzd4"                           "Pgls"                           
+ [479] "Phf17"                           "Pisd-ps1"                       
+ [481] "Pkp3"                            "Plac8"                          
+ [483] "Plekhm3"                         "Plxdc1"                         
+ [485] "Ppfia4"                          "Pqlc3"                          
+ [487] "Prkcd"                           "Ptms"                           
+ [489] "Ptprs"                           "Rai1"                           
+ [491] "Rap1a"                           "Rcc2"                           
+ [493] "Rell1"                           "Rftn1"                          
+ [495] "Rhobtb2"                         "Rnasel"                         
+ [497] "Rnd3"                            "Rnf187"                         
+ [499] "Rnpepl1"                         "Rpia"                           
+ [501] "Rps6ka1"                         "Rufy1"                          
+ [503] "Runx2"                           "Scap"                           
+ [505] "Scarb2"                          "Scpep1"                         
+ [507] "Sec24d"                          "Serp1"                          
+ [509] "Sh2b2"                           "Sh3glb2"                        
+ [511] "Slamf9"                          "Slc25a12"                       
+ [513] "Slc25a28"                        "Slc44a2"                        
+ [515] "Snx18"                           "Snx5"                           
+ [517] "Sp3"                             "Spint2"                         
+ [519] "Spns3"                           "Srgap3"                         
+ [521] "St8sia4"                         "Tagln2"                         
+ [523] "Tcf4"                            "Tex2"                           
+ [525] "Tfrc"                            "Tifab"                          
+ [527] "Tmed3"                           "Tmem163"                        
+ [529] "Tmem219"                         "Tmem221"                        
+ [531] "Tmem59"                          "Trib1"                          
+ [533] "Txndc5"                          "Tyrobp"                         
+ [535] "Xbp1"                            "Zmiz2"                          
+ [537] "Adamts10"                        "Als2"                           
+ [539] "Arhgef10"                        "B3gnt2"                         
+ [541] "Card6"                           "Cd209d"                         
+ [543] "Cdh5"                            "Ercc3"                          
+ [545] "Fam160b2"                        "Gna15"                          
+ [547] "Gng12"                           "Itpr3"                          
+ [549] "mKIAA0471_Rabgap1l"              "Obscn"                          
+ [551] "P2ry12"                          "Pacsin1"                        
+ [553] "Ppif"                            "Ptprf"                          
+ [555] "Sema7a"                          "Tsc22d1"                        
+ [557] "Zc3h12c"                         "Zcchc24"                        
+ [559] "Tbxa2r"                          "Adamtsl2"                       
+ [561] "Epha2"                           "Sh3bgr"                         
+ [563] "2210020M01Rik"                   "Atp1b1"                         
+ [565] "Blnk"                            "Bst2"                           
+ [567] "Cd300c"                          "Cd4"                            
+ [569] "Cd8b1"                           "Clec10a"                        
+ [571] "Cox6a2"                          "Csf2rb2"                        
+ [573] "Ctsl"                            "Cybasc3"                        
+ [575] "D17H6S56E-5"                     "H2-Q7"                          
+ [577] "Irf8"                            "Kdr"                            
+ [579] "Klk1"                            "Klk1b27"                        
+ [581] "Lag3"                            "Lgals1"                         
+ [583] "Ly6a"                            "Ly6c2"                          
+ [585] "Nucb2"                           "Pgam2"                          
+ [587] "Pld4"                            "Pltp"                           
+ [589] "Rnase6"                          "Rpgrip1"                        
+ [591] "Sell"                            "Siglech"                        
+ [593] "Spib"                            "Tmem229b"                       
+ [595] "Upb1"                            "AK015657_AK013290"              
+ [597] "Plaur"                           "2b4"                            
+ [599] "Ace"                             "AK182549"                       
+ [601] "Ap1s2"                           "Apobec1"                        
+ [603] "C3"                              "Capza2"                         
+ [605] "Ccl17"                           "Csf3r"                          
+ [607] "Cyp4f18"                         "Cyth3"                          
+ [609] "Dusp1"                           "Dusp16"                         
+ [611] "E330016A19Rik"                   "Filip1l"                        
+ [613] "Gcnt2"                           "Gm11428"                        
+ [615] "Gm885_Mca32"                     "Herc6"                          
+ [617] "Id3"                             "Ier2"                           
+ [619] "Ikbke"                           "Il10"                           
+ [621] "Il1b"                            "Klra2"                          
+ [623] "Lilra5"                          "Ly6i"                           
+ [625] "Lyz1"                            "Mapkapk2"                       
+ [627] "Mefv"                            "Mir21"                          
+ [629] "Mir715"                          "Ms4a6b"                         
+ [631] "Msn"                             "Nadk"                           
+ [633] "Nfe2l2"                          "Nfkbiz"                         
+ [635] "Nod1"                            "Nr4a1"                          
+ [637] "Nupr1"                           "Oas1a"                          
+ [639] "Pid1"                            "Prdx5"                          
+ [641] "Psma6"                           "Ptpn1"                          
+ [643] "Rbms1"                           "Rps6ka3"                        
+ [645] "Rras"                            "Sbno2"                          
+ [647] "Sepx1"                           "Sh3bgrl"                        
+ [649] "Slc2a6"                          "Slc31a2"                        
+ [651] "Smpdl3a"                         "Smpdl3b"                        
+ [653] "Snx10"                           "Spata13"                        
+ [655] "Sqrdl"                           "Stard7"                         
+ [657] "Sykb"                            "Synj1"                          
+ [659] "Tax1bp1"                         "Tesk1"                          
+ [661] "Tifa"                            "Tnfsf9"                         
+ [663] "Tnip1"                           "Tpd52"                          
+ [665] "Tpm4"                            "Trem3"                          
+ [667] "Txnrd1"                          "Ube2f"                          
+ [669] "Vasp"                            "Xdh"                            
+ [671] "Zdhhc6"                          "1200002N14Rik_Dram1"            
+ [673] "Apoc2"                           "Ccrn4l"                         
+ [675] "Clec4e"                          "Dgat2"                          
+ [677] "Ext1"                            "Fcgr1"                          
+ [679] "Gyk"                             "Irak3_Irak-M"                   
+ [681] "Nfil3"                           "Plagl2"                         
+ [683] "Tnip3"                           "Ubash3b"                        
+ [685] "Irg1"                            "Lcn2"                           
+ [687] "Saa3"                            "Tarm1"                          
+ [689] "Pdzk1ip1"                        "Slfn4"                          
+ [691] "AF251705_MAIR-IIa"               "B144"                           
+ [693] "Ccl6"                            "Cd300e"                         
+ [695] "Cebpb"                           "Cfb"                            
+ [697] "Clec4a1"                         "Cybb"                           
+ [699] "Ear3"                            "Ebi3"                           
+ [701] "Ehd1"                            "Emr4"                           
+ [703] "Fabp4"                           "Fcer1g"                         
+ [705] "Fcgr4"                           "Fgr"                            
+ [707] "Fpr2"                            "Fth1"                           
+ [709] "Gngt2"                           "Gsr"                            
+ [711] "Hck"                             "Hp"                             
+ [713] "Ifitm2"                          "Ifitm3"                         
+ [715] "Igsf6"                           "Il1rn"                          
+ [717] "Lilrb3"                          "Lrrc25"                         
+ [719] "Lyn"                             "Lyz2"                           
+ [721] "Ms4a6c"                          "Ms4a6d"                         
+ [723] "Pla2g7"                          "Rnf149"                         
+ [725] "Sdc4"                            "Sfpi1"                          
+ [727] "Slc15a3"                         "Tgm2"                           
+ [729] "Car2"                            "Ccl5"                           
+ [731] "Cd2"                             "Cd3d"                           
+ [733] "Cd7"                             "Cst7"                           
+ [735] "Ctsw"                            "Gimap3"                         
+ [737] "Gimap4"                          "Gimap6"                         
+ [739] "Gzma"                            "Gzmb"                           
+ [741] "H4_Tcrb"                         "Hcst"                           
+ [743] "Ifng"                            "Il2rb"                          
+ [745] "Klrb1b"                          "Klrk1"                          
+ [747] "Lck"                             "Lime1"                          
+ [749] "Ms4a4b"                          "Myc"                            
+ [751] "Ncr1"                            "Nkg7"                           
+ [753] "Prf1"                            "Ptprcap"                        
+ [755] "S100a10"                         "Sept1"                          
+ [757] "Shisa5"                          "Tcra"                           
+ [759] "Tcrd"                            "Tnfrsf18"                       
+ [761] "Tnfrsf9"                         "Xcl1"                           
+ [763] "Crtam"                           "Skap1"                          
+ [765] "Thy1"                            "Abcb1a"                         
+ [767] "Acot7"                           "Adamts14"                       
+ [769] "AK085695"                        "Anxa2"                          
+ [771] "Anxa6"                           "B4galnt1"                       
+ [773] "Bbip1"                           "Bcl2l1"                         
+ [775] "Ccr5"                            "Cd200r4"                        
+ [777] "Cd3e"                            "Chsy1"                          
+ [779] "Cks1b"                           "Csf2"                           
+ [781] "Cuta"                            "Cxcr3"                          
+ [783] "Dad1"                            "Dgka"                           
+ [785] "Dnajc15"                         "Dok2"                           
+ [787] "Eomes"                           "Epsti1"                         
+ [789] "Fam100b"                         "Fam189b_1110013L07Rik"          
+ [791] "Fkbp1a_FKBP12-T1"                "Gadd45g"                        
+ [793] "Gimap5"                          "Gimap7"                         
+ [795] "Gimap9"                          "Gmfg"                           
+ [797] "Gp49a"                           "Gpr18"                          
+ [799] "Gramd1b"                         "IAN5"                           
+ [801] "Il27ra"                          "Il2rg"                          
+ [803] "Il7r"                            "Insl3"                          
+ [805] "Isy1"                            "Itgb7"                          
+ [807] "Jak1"                            "Kdm2b"                          
+ [809] "Klrb1c"                          "Klrd1"                          
+ [811] "Klre1"                           "Lax1"                           
+ [813] "Mcm6"                            "Mki67ip"                        
+ [815] "mKIAA0007_Wdr43"                 "Mov10"                          
+ [817] "Nrgn"                            "Odc1"                           
+ [819] "Padi2"                           "Pdcd4"                          
+ [821] "Pde2a"                           "Pglyrp1"                        
+ [823] "Pglyrp2"                         "Pgp"                            
+ [825] "Pim2"                            "Prkcq"                          
+ [827] "Psmb10"                          "Ptpn22"                         
+ [829] "Ptpn7"                           "Rapgef6"                        
+ [831] "Rasal3"                          "Rbl2"                           
+ [833] "Rhof"                            "Rinl"                           
+ [835] "S100a13"                         "Serpinb6b"                      
+ [837] "Sh2d1b1"                         "Srm"                            
+ [839] "Stat4"                           "Tbx21"                          
+ [841] "Tcf7"                            "Tmsb10"                         
+ [843] "Tpst2"                           "Txk"                            
+ [845] "Ube2c"                           "Zap70"                          
+ [847] "6330512M04Rik"                   "AK041614"                       
+ [849] "Baiap3"                          "Cd247"                          
+ [851] "Cd27"                            "Cd3g"                           
+ [853] "Cish"                            "Ctla2a"                         
+ [855] "D16Ertd472e"                     "Ehd3"                           
+ [857] "F2r"                             "Gem"                            
+ [859] "Gjb2"                            "Gm4956"                         
+ [861] "Gzmk"                            "H4"                             
+ [863] "Hopx"                            "Itk"                            
+ [865] "Klrb1a"                          "Klrc1"                          
+ [867] "Klrg1"                           "Lat"                            
+ [869] "Ly-49W_Klra23"                   "S1pr5"                          
+ [871] "Samd3"                           "Sec23b"                         
+ [873] "Serpinb9b"                       "Sh2d2a"                         
+ [875] "St3gal6"                         "Sytl3"                          
+ [877] "TCRB_TCRBVbeta5.1/Jbeta1.5_Tcrb" "Tcrg-C"                         
+ [879] "Tnfsf14"                         "Unc119b"                        
+ [881] "AI836003"                        "Gzmc"                           
+ [883] "Ccl1"                            "Beta-s"                         
+ [885] "Ccl4_ScyA4"                      "Cd14"                           
+ [887] "Hba-a2"                          "Hbb-b1"                         
+ [889] "Spic"                            "Tnfaip2"                        
+ [891] "4933407C03Rik"                   "4933426M11Rik"                  
+ [893] "Adam17"                          "Adam9"                          
+ [895] "Alas2"                           "Ankrd57"                        
+ [897] "Atf4"                            "Atp6v1a"                        
+ [899] "Atp6v1e1"                        "AW112010"                       
+ [901] "Bcl2l15"                         "Bpag1"                          
+ [903] "Brd2"                            "Casp3"                          
+ [905] "Ccng2"                           "Cd244"                          
+ [907] "Cd38"                            "Cd44"                           
+ [909] "Cd82"                            "Cdkn1b"                         
+ [911] "Cln5"                            "Cndp2"                          
+ [913] "Cnksr3"                          "Cp"                             
+ [915] "Csrp1"                           "Cstb"                           
+ [917] "Cytor4"                          "Dip2b"                          
+ [919] "Dse"                             "Dtx4"                           
+ [921] "Egln2"                           "F11r"                           
+ [923] "Fam129a"                         "Fpr1"                           
+ [925] "Frmd4b"                          "Gm14005"                        
+ [927] "Gna13"                           "Gpr137b-ps"                     
+ [929] "Grina"                           "Hsd17b12"                       
+ [931] "Igsf8"                           "IIGP"                           
+ [933] "Iqgap1"                          "Klf7"                           
+ [935] "Klhl9"                           "Lap3"                           
+ [937] "Lcp2"                            "Lrp10"                          
+ [939] "Map2k3"                          "Map3k8"                         
+ [941] "Mfsd1"                           "Mgrn1_mKIAA0544"                
+ [943] "myo 10"                          "Myo10"                          
+ [945] "Ndfip1"                          "Nsf"                            
+ [947] "Nudt9"                           "Oaf"                            
+ [949] "P2ry13"                          "Paqr11_BC106170"                
+ [951] "Paqr9"                           "Peci"                           
+ [953] "Pi4k2a"                          "Pik3r1"                         
+ [955] "Plin2"                           "Ppp1r15a"                       
+ [957] "Rab20"                           "Rab32"                          
+ [959] "Rap1b"                           "Rbm7"                           
+ [961] "Rgl1"                            "Rhbdf2"                         
+ [963] "Rhog"                            "Ripk3"                          
+ [965] "Rnaset2b"                        "Rnd1"                           
+ [967] "Sbds"                            "Serpinb6a"                      
+ [969] "Slc39a1"                         "Slc3a2"                         
+ [971] "Slc7a7"                          "Sqstm1"                         
+ [973] "St3gal5"                         "Tcfec_Tfec"                     
+ [975] "Tle4"                            "Tlr2"                           
+ [977] "Tm9sf4"                          "Tmem106a"                       
+ [979] "Tmem26"                          "Tnfrsf1a"                       
+ [981] "Tns3"                            "Tuba1c"                         
+ [983] "Tubb2a"                          "Tubb6"                          
+ [985] "Txn1"                            "Ubd"                            
+ [987] "Aatf"                            "Aoah"                           
+ [989] "Apoc1"                           "B3galnt1"                       
+ [991] "Ctnnd1"                          "Ctse"                           
+ [993] "E230029C05Rik"                   "Gpr84"                          
+ [995] "Hk2"                             "Marco"                          
+ [997] "Niacr1"                          "Notch1"                         
+ [999] "Phyhd1"                          "Rcan1"                          
+ [ reached getOption("max.print") -- omitted 341 entries ]
+> nchar(LPSdat$genes)
+   [1]  4  6  5  5  5  4  4  5  5  5  3  3  5  6  5  5 13  5  6  4  4  8  4  5  5
+  [26]  6  4  4  3  5  5  4  5  4  7  7  6 13  6  6  5  4  8  6  5  6  4  5  3  4
+  [51]  4  5  5  5  4  6  3  4  5  6  9  6  5  5  4  5  5  5  5  5  5  5  7  5  5
+  [76]  6  7  4  4  8  8  7  4  8  5  5  6  5  8  8  4  7  7  5  5  4  6  5  5  5
+ [101]  6 17  5  4  6  7  5  6  4  6  4  6  8  4  3  3  6  5  6  4 11  4  6  4  6
+ [126]  9  5  5  4  3  7 11  5 13  4  5  5  8  8  8  7  4  7  4  5  4  8  8  7  4
+ [151]  4  6  5  5  6  5  6  6  6  6  6  8  3  4  5  5  4  5  7  4  5  4  5  5  5
+ [176]  4  4  7  7  7  6  9  4  7  5 13  5  5  6  5  6  5  5  4  6  4  8  7 13  4
+ [201]  5  4  5  3  6  5  5  5  6  6  5  4  4  6  6  6  8  4  4  5  4  4  6  6  5
+ [226]  6  7  8  8  6  6 13 13 13 13  5  7  5  6  8  8  5  5  8  7  5  5  4  4  4
+ [251]  5  4  6  6  5  4  7  4  5  5  6  3  4  5  6  5  5  4  4  3  7  5  5  5  4
+ [276]  6  6  4  5  6  5  5  5  4  4  5  6  6  5  5  6  4  7  4  5  5  5  5  4  6
+ [301]  4  5  5  6  7  4  5  6  5  7  6  4  4  7  8  8  5  6  6  7  6 13  5  4  8
+ [326]  6  6  4  6  6  6  6  4  5  5  5  3  7  6  5  7  7  5  5 19  5  5  7  6  8
+ [351]  6  5  7  3  4  5  4  6  5  8  4  5  4  4  6  4  6  3  6  5  6  7  4  6  5
+ [376]  5  5  4  5  7  6  6  7  5  5 13  4  5  6  6  7  5  6  5  8  8  4  8  6  7
+ [401] 11  6  8  6  7  6  5  5  4  4  4  6  4  5  5  5  4  4  4  5  5  3  4  6  4
+ [426]  5  5  4  5  7  7  7  7  7  7  7  3  5  6  7  4  6  4  5  6  6  4 16  6  7
+ [451]  7  8  6  7  6  3  6  5  7  6  4  4  4  7  4  4 12  5  5  5  4  7  4  5  8
+ [476]  6  5  4  5  8  4  5  7  6  6  5  5  4  5  4  5  4  5  5  7  6  4  6  7  4
+ [501]  7  5  5  4  6  6  6  5  5  7  6  8  8  7  5  4  3  6  5  6  7  6  4  4  4
+ [526]  5  5  7  7  7  6  5  6  6  4  5  8  4  8  6  5  6  4  5  8  5  5  5 18  5
+ [551]  6  7  4  5  6  7  7  7  6  8  5  6 13  6  4  4  6  3  5  7  6  7  4  7 11
+ [576]  5  4  3  4  7  4  6  4  5  5  5  4  4  6  7  4  7  4  8  4 17  5  3  3  8
+ [601]  5  7  2  6  5  5  7  5  5  6 13  7  5  7 11  5  3  4  5  4  4  5  6  4  4
+ [626]  8  4  5  6  6  3  4  6  6  4  5  5  5  4  5  5  5  5  7  4  5  5  7  6  7
+ [651]  7  7  5  7  5  6  4  5  7  5  4  6  5  5  4  5  6  5  4  3  6 19  5  6  6
+ [676]  5  4  5  3 12  5  6  5  7  4  4  4  5  8  5 17  4  4  6  5  3  7  4  4  4
+ [701]  4  4  5  6  5  3  4  4  5  3  3  2  6  6  5  5  6  6  3  4  6  6  6  6  4
+ [726]  5  7  4  4  4  3  4  3  4  4  6  6  6  4  4  7  4  4  5  6  5  3  5  6  3
+ [751]  4  4  4  7  7  5  6  4  4  8  7  4  5  5  4  6  5  8  8  5  5  8  5  6  4
+ [776]  7  4  5  5  4  4  5  4  4  7  4  5  6  7 21 16  7  6  6  6  4  5  5  7  4
+ [801]  6  5  4  5  4  5  4  5  6  5  5  4  4  7 15  5  4  4  5  5  5  7  7  3  4
+ [826]  5  6  6  5  7  6  4  4  4  7  9  7  3  5  5  4  6  5  3  5  5 13  8  6  5
+ [851]  4  4  4  6 11  4  3  3  4  6  4  2  4  3  6  5  5  3 13  5  5  6  9  6  7
+ [876]  5 31  6  7  7  8  4  4  6 10  4  6  6  4  7 13 13  6  5  5  7  4  7  8  8
+ [901]  7  5  4  5  5  5  4  4  4  6  4  5  6  2  5  4  6  5  3  4  5  4  7  4  6
+ [926]  7  5 10  5  8  5  4  6  4  5  4  4  5  6  6  5 15  6  5  6  3  5  3  6 15
+ [951]  5  4  6  6  5  8  5  5  5  4  4  6  4  5  8  4  4  9  7  6  6  6  7 10  4
+ [976]  4  6  8  6  8  4  6  6  5  4  3  4  4  5  8  6  4 13  5  3  5  6  6  6  5
+ [ reached getOption("max.print") -- omitted 341 entries ]
+> nchar(LPSdat$genes) == 3
+   [1] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE  TRUE
+  [13] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+  [25] FALSE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+  [37] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+  [49]  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE
+  [61] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+  [73] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+  [85] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+  [97] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [109] FALSE FALSE FALSE FALSE FALSE FALSE  TRUE  TRUE FALSE FALSE FALSE FALSE
+ [121] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE FALSE
+ [133] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [145] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [157] FALSE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE
+ [169] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [181] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [193] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE
+ [205] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [217] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [229] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [241] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [253] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE FALSE
+ [265] FALSE FALSE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE
+ [277] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [289] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [301] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [313] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [325] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [337]  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [349] FALSE FALSE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE
+ [361] FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE
+ [373] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [385] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [397] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [409] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [421] FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [433] FALSE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [445] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE
+ [457] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [469] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [481] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [493] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [505] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [517]  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [529] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [541] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [553] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [565] FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [577] FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [589] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE  TRUE FALSE
+ [601] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [613] FALSE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [625] FALSE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE
+ [637] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [649] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [661] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE FALSE
+ [673] FALSE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE
+ [685] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE
+ [697] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE FALSE
+ [709] FALSE  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE
+ [721] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE
+ [733]  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [745] FALSE FALSE  TRUE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE
+ [757] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [769] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [781] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [793] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [805] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [817] FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE
+ [829] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE FALSE
+ [841] FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [853] FALSE FALSE FALSE FALSE  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE  TRUE
+ [865] FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [877] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [889] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [901] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [913] FALSE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE
+ [925] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [937] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE  TRUE
+ [949] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [961] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [973] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [985] FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE
+ [997] FALSE FALSE FALSE FALSE
+ [ reached getOption("max.print") -- omitted 341 entries ]
+> LPSdat$genes[nchar(LPSdat$genes) == 3]
+ [1] "Mx1" "Mx2" "Dck" "Nmi" "Pml" "Mt1" "Mt2" "Tnf" "Mbp" "Gsn" "Gyg" "Kmo" "Sct"
+[14] "Ckb" "Id2" "Dap" "Fyn" "Khk" "Sp3" "Cd4" "Kdr" "2b4" "Ace" "Id3" "Msn" "Xdh"
+[27] "Gyk" "Cfb" "Fgr" "Gsr" "Hck" "Lyn" "Cd2" "Cd7" "Lck" "Myc" "Pgp" "Srm" "Txk"
+[40] "F2r" "Gem" "Itk" "Lat" "Dse" "Nsf" "Oaf" "Ubd" "Hk2" "Evl" "Gaa" "Gns" "Hfe"
+[53] "Hk3" "Maf" "Por" "Jup" "Trf" "App" "Axl" "Cfp" "Grn" "Cnp" "Igj" "Ltb" "Pxk"
+[66] "Snn" "Blk" "Igh"
+> # all genes with gene-names that are three characters long
+> # hint: use the function nchar()
+> grep("IL", LPSdat$genes)
+integer(0)
+> LPSdat[grep("Il", LPSdat$genes), 1:2]
+       genes B.ctrl
+109     Il15  -13.1
+110   Il15ra  -12.9
+111     Il27  -13.2
+211    Il4i1  -11.3
+265   Il10ra  -12.3
+266    Il21r  -11.6
+267    Ildr1  -13.2
+454  Il11ra1  -13.2
+620     Il10  -13.1
+621     Il1b  -12.5
+716    Il1rn  -13.0
+744    Il2rb  -13.2
+801   Il27ra  -13.1
+802    Il2rg   -9.8
+803     Il7r  -12.9
+1090  Il18bp  -13.2
+1091   Il6ra  -12.6
+1216    Il18  -13.1
+>  LPSdat$B.LPS - LPSdat$B.ctrl
+   [1]  2.4  2.9  3.2  3.0  4.7  2.8  2.5  3.2  2.9  2.4  3.4  2.6  2.6  2.6  2.8
+  [16]  3.1  3.7  3.5  1.7  0.5  1.3  1.9  0.9  1.5  1.0  1.8  0.9  2.0  1.1  0.9
+  [31]  1.5  1.2  0.8  1.6  2.3  2.8  2.5  1.1  1.4  2.2  1.5  1.6  1.2  2.5  2.0
+  [46]  1.1  0.4  1.0  1.1  2.0  1.4  2.1  1.1  1.4  1.8  0.8  1.6  0.7  1.1  1.6
+  [61]  2.0  1.8  2.0  2.3  1.4  2.7  1.7  1.2  0.9  1.9  1.2  0.6  0.3  2.1  1.8
+  [76]  1.1  1.2  2.0  2.3  2.0  1.3  1.3  1.4  1.4  1.3  0.6  1.4  1.6  0.9  0.0
+  [91]  0.5 -0.1 -0.4  0.9  1.4  1.1  0.6  0.3  0.6  2.3  0.3  0.7  0.3  0.3  0.9
+ [106]  0.0  0.4  1.0  0.4  0.3 -0.1  0.0  0.1  0.8  0.5  0.9  0.5  1.1  0.1  0.8
+ [121]  0.4  0.8  1.7  2.3  0.7  1.8  1.5  1.0  0.2  0.2  0.3  0.2  0.9  0.3  0.7
+ [136]  0.8 -0.7 -1.1 -1.5 -2.3 -1.4 -1.5 -0.4 -0.3 -0.8 -0.5 -0.7 -1.7 -1.0  0.1
+ [151] -0.4 -1.2 -0.5 -1.2 -0.6 -0.4 -0.6 -1.0 -1.6 -0.9 -0.5 -1.0 -0.3 -0.4 -0.4
+ [166] -0.8 -0.2 -0.2 -1.5 -0.5 -1.2 -0.4 -0.8 -1.1 -1.0 -1.1 -1.0 -0.4 -1.2 -1.1
+ [181] -0.3 -0.5 -1.6 -0.6 -0.2 -0.3 -0.3 -0.6  0.2 -0.8 -0.3  0.0 -1.4 -0.5 -0.5
+ [196] -0.1 -0.1 -0.7 -0.4 -0.3 -0.4 -0.3 -0.7 -0.2 -0.3 -0.8 -0.7  0.2 -0.4 -0.4
+ [211] -0.2 -0.8 -0.3  0.1 -0.4  0.2 -0.5  0.0  0.0 -0.5 -0.2 -0.1 -0.8 -0.4 -0.2
+ [226] -0.6 -0.2 -1.2 -0.8  0.0 -0.2  0.0  0.5  0.7 -0.1 -0.2  0.2  0.3  0.1 -0.5
+ [241]  0.1 -0.1  0.6 -0.1  0.4  0.4  0.3  0.6  0.3  0.4 -0.1  0.1 -0.1  0.6  0.5
+ [256]  0.2  0.2  0.7  0.0 -0.1  0.2  0.0  1.4  1.0  0.7 -0.3  0.2  0.1  0.3  1.0
+ [271]  0.2 -0.1 -0.2 -0.3  0.0  0.7  0.2  0.2  0.0  0.2  0.0  0.6  0.1  0.2  0.0
+ [286]  0.8  0.0  0.4  0.2 -0.2  0.6  0.8 -0.4  0.0  0.4 -0.3  0.0  0.2  1.6  0.1
+ [301]  0.3  0.0  0.3  0.5  1.4  0.4  0.3  0.2  0.4  0.3 -0.3  0.2  0.0  0.7  0.4
+ [316]  0.9 -0.4  0.4  0.5  0.6  0.1 -0.1  0.7  0.0  0.0  0.1 -0.1  1.1 -0.2  0.4
+ [331]  0.0  0.6 -0.1 -0.4  0.1 -0.1  0.0 -0.2  0.1  0.5  0.3 -0.1 -0.1  0.4 -0.4
+ [346] -0.2 -0.6 -0.3 -0.2  0.1 -0.5  0.0 -0.3 -0.9  0.0 -0.4 -1.4 -0.4  0.5 -0.3
+ [361] -0.1 -0.1  0.1 -1.2 -0.2 -0.4 -0.3 -0.6  0.1 -0.3 -0.7 -0.3 -1.0  0.0 -0.1
+ [376] -0.2 -1.3 -0.5 -0.2 -1.2 -0.7 -0.6 -0.2 -0.4 -0.2  0.1  0.3 -0.4 -0.2  0.4
+ [391]  0.5  0.6 -0.1  0.2  0.3 -0.1  0.0  0.7 -0.2 -0.6  0.4  0.6  0.1 -0.2  0.0
+ [406]  0.6  0.7 -0.5 -0.6  0.4  0.2 -0.5 -0.6 -0.7 -0.3 -0.1  1.1  0.0 -0.3 -0.5
+ [421]  0.1  0.4 -0.5 -0.2  0.3 -0.1  0.0 -0.7  0.1 -0.2  0.0 -0.4  0.1 -0.4 -0.2
+ [436]  0.1  0.1  0.4  0.0  0.1 -0.1  1.4 -0.8 -0.3  0.9 -0.1  0.3  0.0  0.1  0.4
+ [451]  0.7  1.0 -0.4 -0.1 -0.2  0.2  0.0 -0.2  0.0  0.1  0.1  0.0  0.1  0.5 -0.4
+ [466] -0.8  0.9  1.2 -0.1  0.6 -0.3 -0.1  0.6  0.3  0.0  0.6  0.1  0.0  0.4 -0.2
+ [481] -0.3  0.9 -0.1 -0.1 -0.3 -0.3 -0.2 -0.7  0.3 -0.1 -0.5  0.2  0.3  0.2 -0.1
+ [496]  0.5 -0.2  0.2  0.0  0.1 -0.8  0.0 -0.2 -0.1  0.3  0.3  0.7  0.3 -0.2 -0.3
+ [511]  0.0  0.5  0.2 -0.1  0.4  0.4 -0.2 -0.5 -0.3  0.2  0.7  0.2  0.5  0.2 -0.2
+ [526] -0.2 -0.1  0.1 -0.7 -0.1 -0.1  0.3 -0.5 -0.5 -1.0 -0.1  0.1  0.1  0.2 -0.1
+ [541]  0.4 -0.1  0.0 -0.2 -0.3 -0.1  0.1  0.2  0.4 -0.1  0.0  0.2 -0.1  0.0 -0.2
+ [556] -0.1 -0.2 -0.1 -0.4  0.0  0.0  0.1  0.0 -0.2  0.7  1.0  0.0 -0.2 -0.5  0.7
+ [571]  0.8  0.4  0.5  0.4  1.2  0.2  0.6  0.2  0.4 -0.1 -0.1 -0.6  1.4  0.4  0.0
+ [586]  0.3 -0.9  0.1  0.3  0.3  1.8  0.9 -1.3  0.1  0.1 -0.2 -0.2  0.4 -0.1  0.2
+ [601]  0.3  1.4 -0.2 -0.3 -0.1  0.0 -0.2  0.2  0.3  0.1  0.1  1.1 -0.4  0.0  0.1
+ [616]  0.6 -1.0 -0.4  0.2  0.2 -0.1 -0.2  0.1 -0.3  0.2  0.3 -0.2  1.2  0.1  0.4
+ [631]  0.9 -0.6  0.0  0.1  0.1 -0.6 -0.2  0.4 -0.1  0.0 -0.1  0.9  0.3  0.4 -0.4
+ [646]  0.3 -0.2  0.2  0.0  0.2 -0.4  0.0  0.3 -0.1 -0.1 -0.1  0.1 -0.1  0.7 -0.5
+ [661] -0.1 -0.1 -0.1 -0.1 -0.3  0.0 -0.3 -0.3 -0.3  0.1  0.0 -0.1  0.3 -0.1 -0.1
+ [676]  0.0 -0.1  0.0  0.0  0.0  0.1  0.1  0.0 -0.2  0.0  0.1  0.0 -0.1 -0.1  0.0
+ [691] -0.5 -0.3 -0.5 -0.2  0.2  0.4 -0.6  1.5 -0.2  0.4 -0.4 -0.1 -0.2 -0.4  0.0
+ [706] -0.3  0.0 -0.2 -0.7 -0.1 -0.2  0.3 -0.3  1.0 -0.4  0.5  0.0 -0.3  0.6 -1.5
+ [721]  0.3 -0.3  0.3 -0.7  0.1 -1.3  0.9 -0.2 -0.4  0.3  0.2  0.7 -1.7  0.3 -0.1
+ [736]  0.2  0.2 -0.6  0.7  0.8 -0.5 -0.1  0.2 -0.1  0.2 -0.1 -0.3 -0.6  0.6  1.9
+ [751]  0.3 -0.1 -0.2 -0.2 -0.3  0.3  1.0  0.0 -0.4  0.5  0.8  0.7  0.0  0.1 -0.1
+ [766]  0.1  0.0  0.0  0.0 -0.1 -0.2 -0.2  1.2  0.2 -0.3 -0.1  0.1 -0.4 -0.4  0.0
+ [781]  0.2 -0.8  0.1 -0.2  0.0  0.0 -0.3 -0.2  1.1  0.0  0.1  0.5  0.5 -0.5  0.2
+ [796]  0.9 -0.1  0.4  0.1  0.1  0.3  0.2  0.0  0.8  0.3 -0.2  0.9  0.3  0.0 -0.4
+ [811] -0.1  0.2  0.3  0.0  0.3  0.7 -0.2  0.2  0.1  0.5  0.1 -0.3  0.4 -0.6  0.2
+ [826]  0.7  0.3  1.3 -0.3  0.9 -0.3 -0.1 -0.4 -0.3 -0.4 -0.6 -0.3  0.5  0.9 -0.2
+ [841] -0.2  0.0  0.0  0.4 -0.6 -0.1 -0.2 -0.2 -0.1 -0.1 -0.1 -0.1  0.4  0.0  0.4
+ [856]  0.3 -0.1  0.7  0.3  0.4 -0.1  0.0  0.1  0.2 -0.1  0.0 -0.1  0.6  0.0 -0.1
+ [871]  0.2  0.0  0.0 -0.1  0.2  0.0  0.0  0.0  0.1 -0.2  0.0  0.3  0.0  0.4  0.8
+ [886]  0.3  0.3 -0.3  0.2  0.2  0.5  0.0  0.4  0.4 -0.1 -0.1 -0.3  0.1  0.0  0.4
+ [901] -0.2 -0.2  0.6  0.4  0.0 -0.2  0.7  0.3 -0.3 -0.1 -0.2  0.2  0.0  0.2  0.1
+ [916]  0.1  0.6  0.1  0.3  0.2  0.0  0.0 -0.3  0.0  0.2  0.0  0.5 -0.3  0.0  0.1
+ [931]  0.0  0.1  0.2  0.1 -0.1 -0.4  0.2 -0.1 -0.3  0.8  0.3  0.2 -0.3 -0.1  0.1
+ [946] -0.1 -0.3  0.0  0.5 -0.1 -0.1  0.2  0.7 -0.1  0.3 -0.7  0.5  0.0  0.2 -0.3
+ [961] -0.1  0.3 -0.2  0.4 -0.6  0.0  0.0  0.3  0.4 -0.3  0.0 -0.7  0.0  0.0  0.6
+ [976]  0.3  0.3  0.2 -0.2 -0.2 -0.4 -0.6 -0.2 -0.2 -0.1  0.1 -0.2  0.1  0.0 -0.1
+ [991]  0.0 -0.2 -0.2  0.1 -0.1  0.0  0.1  0.3 -0.1 -0.1
+ [ reached getOption("max.print") -- omitted 341 entries ]
+>        (LPSdat$B.LPS - LPSdat$B.ctrl) > 2
+   [1]  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE
+  [13]  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE
+  [25] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE  TRUE
+  [37]  TRUE FALSE FALSE  TRUE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE
+  [49] FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+  [61] FALSE FALSE FALSE  TRUE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE
+  [73] FALSE  TRUE FALSE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE
+  [85] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+  [97] FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [109] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [121] FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [133] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [145] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [157] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [169] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [181] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [193] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [205] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [217] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [229] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [241] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [253] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [265] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [277] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [289] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [301] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [313] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [325] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [337] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [349] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [361] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [373] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [385] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [397] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [409] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [421] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [433] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [445] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [457] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [469] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [481] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [493] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [505] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [517] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [529] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [541] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [553] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [565] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [577] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [589] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [601] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [613] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [625] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [637] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [649] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [661] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [673] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [685] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [697] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [709] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [721] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [733] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [745] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [757] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [769] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [781] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [793] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [805] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [817] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [829] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [841] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [853] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [865] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [877] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [889] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [901] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [913] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [925] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [937] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [949] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [961] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [973] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [985] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [997] FALSE FALSE FALSE FALSE
+ [ reached getOption("max.print") -- omitted 341 entries ]
+> LPSdat[(LPSdat$B.LPS - LPSdat$B.ctrl) > 2, 1:3]
+            genes B.ctrl B.LPS
+1            Cd69  -12.9 -10.5
+2          Cxcl10  -11.4  -8.5
+3           Ifi47  -12.1  -8.9
+4           Ifit2  -12.8  -9.8
+5           Ifit3  -12.6  -7.9
+6            Igtp  -12.3  -9.5
+7            Irf7  -11.9  -9.4
+8           Irgm1  -12.1  -8.9
+9           Isg15  -12.0  -9.1
+10          Isg20  -12.1  -9.7
+11            Mx1  -12.4  -9.0
+12            Mx2  -12.9 -10.3
+13          Oasl1  -12.7 -10.1
+14         Parp14  -11.9  -9.3
+15          Rsad2  -13.1 -10.3
+16          Usp18  -12.9  -9.8
+17  I830012O16Rik  -13.1  -9.4
+18          Ifit1  -12.8  -9.3
+35        Gm12250  -13.1 -10.8
+36        Gm14446  -12.9 -10.1
+37         Gm4902  -11.6  -9.1
+40         Ifi203  -11.5  -9.3
+44         Lgals9  -12.0  -9.5
+52          Parp9  -12.6 -10.5
+64          Slfn8  -12.6 -10.3
+66          Socs1  -12.9 -10.2
+74          Tor3a  -11.9  -9.8
+79           Zbp1  -12.6 -10.3
+100         Cmpk2  -13.0 -10.7
+124          Rtp4  -12.3 -10.0
+
+# Boris 2017
+</source>
+ </div>
+ </div>
+[http://steipe.biochemistry.utoronto.ca/abc/index.php/ Boris]
+
+=== Conclusion and outlook===
+
+* In this module we worked more with data frames and subsetting
+* This module contained a lot of information and I will probably have to go through the notes again as subsetting is very important in R
+
+== Notes and References ==
+<references /> 

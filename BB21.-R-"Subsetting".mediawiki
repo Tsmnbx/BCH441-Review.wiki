@@ -77,6 +77,100 @@ Time estimated:  0.5h; taken 1h; date started: 2019-10-30; date completed: 2019-
  dat[sample(1:N, 3), 1:3]
 
 
+ # ... or sort the dataframe. Sorting requires the order() function, not sort().
+
+ sort(dat[ , 2])    # ... gives us the sorted values
+
+ order(dat[ , 2])   # ... tells us in which row the sotrted values are
+ dat[order(dat[ , 2]), 1:3]  # ordered by number of legs
+ dat[order(dat[ , 1]), 1:3]  # ordered by lexical order of names
+
+ # Note: I am indenting expressions so you can first evaluate the expressions
+ # individually, then see how they fit into the brackets to subset the data.
+
+
+;2.2 Using negative indices for subsetting
+
+ # If you specify a negative index, that element is excluded.
+
+ dat[-1, 1:3]   # not the first row
+ dat[-N, 1:3]   # not the last row
+
+ dat[-1:-3, 1:3]
+ dat[-(1:3), 1:3]  # same effect
+
+;2.3  Subsetting by boolean
+
+ # Instead of indices, we can specify sets of rows or columns by boolean values
+ # (type: logical): TRUE or FALSE. If we place a vector of logicals into the
+ # square brackets, only the rows resp. columns for which the expression is TRUE
+ # are returned.
+
+ dat[1:3, c(TRUE, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE)]
+
+ # You need to take care that the number of elements exactly matches the number
+ # of rows or columns, otherwise "vector recycling" will apply and this is
+ # probably unintended. Thus explicitly specifying a boolean selection like above
+ # is not all that useful. However, many R functions are "vectorized" and
+ # applying a logical expression or function to an entire column gives a vector
+ # of TRUE and FALSE values of the same length. If we place this vector into the
+ # square brackets, only the rows resp. columns for which the expression is TRUE
+ # are returned.
+
+ dat[ , 2]
+ dat[ , 2] > 4          # See how this creates a vector
+ dat[dat[ , 2] > 4, 1:3]
+
+ # Expressions can be combined with the "&" (and) and the "|" (or) operators.
+
+ dat[ , 4] > 0
+ dat[ , 5] < 0
+ dat[ , 4] > 0 & dat[ , 5] < 0
+ dat[dat[ , 4] > 0 & dat[ , 5] < 0, ]
+
+ # In this context, the any() and all() functions may be useful. But take care -
+ # you can't simply apply them to a range of columns: that would apply the
+ # condition to all elements of a selection at once. You need to use the apply()
+ # function to first return a vector. apply()'s second argument switches between
+ # row-wise and column-wise evaluation. Here, 1 means operate on rows.
+
+ apply(dat[ , 4:8], 1, max)           # row-wise, fetch the maximum
+ apply(dat[ , 4:8], 1, max) > 1       # max() > 1 ?
+ dat[apply(dat[ , 4:8], 1, max) > 1, ]
+
+ "To use any() and all(), we define our own function."
+
+ myF <- function(x){any(x > 1.5)}
+ myF(dat[3, 4:8])
+
+ apply(dat[ , 4:8], 1, myF)
+ dat[apply(dat[ , 4:8], 1, myF), ]
+
+ 'But we can also write the definition "in place"... '
+ apply(dat[ , 4:8], 1, function(x){all(x < 0.5)})
+ #-------------------------
+ dat[apply(dat[ , 4:8], 1, function(x){all(x < 0.5)}), ]
+
+
+
+;2.4  String-matching expressions for subsetting
+
+ # The function grep(), and the %in% operator can be used to subset via string
+ # matching:
+
+ grep("r", dat[ , 3])          # types that contain "r"
+ dat[grep("r", dat[ , 3]), 1:3]
+
+ grep("^c", dat[ , 3])         # types that begin with "c"
+ dat[grep("^c", dat[ , 3]), 1:3]
+
+
+ scary <- c("spider", "centipede")
+ dat[ , 3] %in% scary
+ dat[dat[ , 3] %in% scary, 1:3]
+
+
+
 ;Notes
 :[ ] extracts elemrnts in the brakets
 :[[ ]] extracts one element

@@ -18,6 +18,65 @@ Time estimated:  0.5h; taken 1h; date started: 2019-10-30; date completed: 2019-
 ;Subletting Learning
 :Learned some more about subletting
 
+ # Imagine you are a naturalist who has collected some living things and keeps
+ # observations in a data frame ...
+
+ set.seed(112358)
+ N <- 10
+ 
+ dat <- data.frame(name = sample(LETTERS, N, replace = TRUE),
+                  legs = sample(c(2 * (0:5), 100), N, replace = TRUE),
+                  type = character(N),
+                  matrix(rnorm(5 * N), ncol = 5),
+                  stringsAsFactors=FALSE)
+
+ #Some auxiliary data ...
+
+ dict <- c("fish", "bird", "beast", "bug", "spider", "crab", "centipede")
+ names(dict) <- c(2 * (0:5), 100)
+
+ #... to populate the >>type<< column:
+ dat$type <- dict[as.character(dat$legs)]
+
+ # Now let's see what we have:
+ 
+ head(dat)
+ objectInfo(dat)
+
+
+;Subsetting by index
+
+ # Elements can be uniquely identified by indices in the range of their length
+ # (for vectors), or their rows and columns (in dataframes and matrices). The
+ # order is row, column.
+
+ dat[2,3]   # one element
+ dat[2, ]   # empty columns: use all of them
+ dat[ , 3]  # empty rows, use all of them
+
+ #If you want a particular set of row and columns, pass a vector of positive
+ #integers.
+ dat[c(2, 3), c(1, 2, 3)]
+
+ # Any function that returns a vector of integers can be used. Most frequently we
+ # use the range operator ":" . Retrieving ranges of rows and/or columns from a
+ # matrix or data frame is also called "slicing".
+
+ dat[1:4, 1:3]
+ dat[4:1, 1:3]   # same in reverse order
+ dat[seq(2, N, by=2), ]   # even rows
+
+ # But we can do more interesting things, since the indices don't have to be
+ # unique, or in any order:
+
+ dat[c(1, 1, 1, 2, 2, 3), 1:3]
+
+ # In particular we can select random subsets...
+ dat[sample(1:N, 3), 1:3]
+ dat[sample(1:N, 3), 1:3]
+ dat[sample(1:N, 3), 1:3]
+
+
 ;Notes
 :[ ] extracts elemrnts in the brakets
 :[[ ]] extracts one element

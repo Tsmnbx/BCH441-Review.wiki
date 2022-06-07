@@ -1,0 +1,372 @@
+== 2.11 Control structures of R[RPR-Control structures]==
+
+
+__TOC__
+#
+
+===Objective===
+:Understand control structures in R
+
+<div class="time-estimate">
+Time estimated: 1h; taken 0.75h; date started: 2019-10-30; date completed: 2019-10-30
+</div>
+
+===Progress===
+
+;Notes <ref>Stiepe  http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Control_structures </ref>
+
+:Format of control structures in R look like this:
+ if (<conditional expression evaluates to TRUE>) {
+    <execute this block>
+ } else if (<expression evaluates to TRUE>) {
+    <execute this block>
+ } else {
+    <execute this block>
+ }
+
+:List of useful functions that return boolean
+ all
+ any
+ exists
+ is.character
+ is.factor
+ is.integer
+ is.null
+ is.numeric
+ is.unsorted
+ is.vector
+
+
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+R control expressions
+<div class="mw-collapsible-content">
+<source lang="R">
+
+> ?all
+> ?any
+> ?all
+> ?any
+> ?exists
+> ?is.character
+> ?is.factor
+> ?is.integer
+> ?is.null
+> ?is.numeric
+> ?is.unsorted
+> ?is.vector
+> x <- sample(1:6, 1)
+> if (x == 6) {
++     x <- c(x, sample(1:6, 1))
++ }
+> print(x)
+[1] 3
+> x <- sample(1:6, 1)
+> if (x == 6) {
++     x <- c(x, sample(1:6, 1))
++ }
+> print(x)
+[1] 4
+> x <- sample(1:6, 1)
+> if (x == 6) {
++     x <- c(x, sample(1:6, 1))
++ }
+> print(x)
+[1] 3
+> x <- sample(1:6, 1)
+> if (x == 6) {
++     x <- c(x, sample(1:6, 1))
++ }
+> print(x)
+[1] 5
+> a <- sample(1:6,1)
+> b <- sample(1:6,1)
+> if (a + b > 7) {
++     print("high")
++ } else if (a + b < 7) {
++     print("low")
++ } else {
++     print("seven")
++ }
+[1] "seven"
+> 
+> 
+> x <- c(1, 3, 5, 7, 11, 13, 17)
+> x > 3 &  x < 17 # FALSE FALSE  TRUE  TRUE  TRUE  TRUE FALSE: all comparisons
+[1] FALSE FALSE  TRUE  TRUE  TRUE  TRUE FALSE
+> x [x > 3 &  x < 17]  #  5  7 11 13
+[1]  5  7 11 13
+> 
+> x > 3 && x < 17 # FALSE: stop at the first FALSE
+[1] FALSE
+> x <- numeric()
+> 
+> if (length(x) == 0 |  is.na(x)) { print("zero") }  # throws an error, because is.na() is
+Error in if (length(x) == 0 | is.na(x)) { : argument is of length zero
+> # evaluated even though x has length zero.
+> 
+> if (length(x) == 0 || is.na(x)) { print("zero") }  # no error: length test is TRUE so is.na()
+[1] "zero"
+> # never gets evaluated.
+> # Boris 2019
+
+</source>
+ </div>
+ </div>
+
+[http://steipe.biochemistry.utoronto.ca/abc/index.php/ Boris]
+
+
+:Elseif Function
+
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+R elseif function
+<div class="mw-collapsible-content">
+<source lang="R">
+
+> #ifelse function
+> ifelse(5 > 7, TRUE, FALSE)
+[1] FALSE
+> runif(1)
+[1] 0.9821688
+> runif(1)
+[1] 0.7120498
+> runif(1)
+[1] 0.07458491
+> ?runif
+> ?runif(45)
+> runif(45)
+ [1] 0.31785631 0.87030011 0.49673685 0.13547581 0.12468187 0.39666612 0.69435434
+ [8] 0.84562073 0.59922054 0.63367714 0.25256870 0.01564677 0.77704578 0.76691638
+[15] 0.78199865 0.57666774 0.54674262 0.48003014 0.88784509 0.49497836 0.22548479
+[22] 0.47479670 0.27955661 0.73488501 0.83703708 0.69444661 0.90978387 0.20801089
+[29] 0.94052060 0.47813770 0.98055134 0.60623722 0.68477606 0.94748813 0.01367410
+[36] 0.78764397 0.77930923 0.99430091 0.39314365 0.02717603 0.85133246 0.31357227
+[43] 0.87536282 0.49986339 0.33381409
+> ifelse(runif(1) > 0.5, "One thing", "VERY DIFFERNET VALUE")
+[1] "One thing"
+> ifelse(runif(1) > 0.5, "One thing", "VERY DIFFERNET VALUE")
+[1] "VERY DIFFERNET VALUE"
+> ifelse(runif(1) > 0.5, "One thing", "VERY DIFFERNET VALUE")
+[1] "VERY DIFFERNET VALUE"
+> set.seed(27);        runif(10)
+ [1] 0.971750231 0.083757509 0.873869923 0.329231364 0.222275513 0.401648218
+ [7] 0.072498519 0.002450234 0.137093998 0.191909064
+> set.seed(27);        runif(10) > 0.2
+ [1]  TRUE FALSE  TRUE  TRUE  TRUE  TRUE FALSE FALSE FALSE FALSE
+> set.seed(27); ifelse(runif(10) > 0.2, "caution", " to the wind")
+ [1] "caution"      " to the wind" "caution"      "caution"      "caution"     
+ [6] "caution"      " to the wind" " to the wind" " to the wind" " to the wind"
+> 
+> set.seed(NULL)
+
+</source>
+ </div>
+ </div>
+
+;For loops
+
+
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+R for loops
+<div class="mw-collapsible-content">
+<source lang="R">
+
+> ( v5 <- seq(exp(1), pi, length.out = 5) )
+[1] 2.718282 2.824110 2.929937 3.035765 3.141593
+> exp(1)
+[1] 2.718282
+> ( v2 <- seq(exp(1), pi, length.out = 2) )
+[1] 2.718282 3.141593
+> ( v1 <- seq(exp(1), pi, length.out = 1) )
+[1] 2.718282
+> ( v0 <- seq(exp(1), pi, length.out = 0) )
+integer(0)
+> for (i in 1:length(v5)) {
++     print(v5[i])
++ }
+[1] 2.718282
+[1] 2.82411
+[1] 2.929937
+[1] 3.035765
+[1] 3.141593
+> 
+> for (i in 1:length(v2)) {
++     print(v2[i])
++ }
+[1] 2.718282
+[1] 3.141593
+> 
+> for (i in 1:length(v1)) {
++     print(v1[i])
++ }
+[1] 2.718282
+> 
+> for (i in 1:length(v0)) {
++     print(v0[i])
++ }
+[1] NA
+integer(0)
+> seq_along(v5)
+[1] 1 2 3 4 5
+> seq_along(v2)
+[1] 1 2
+> seq_along(v1)
+[1] 1
+> seq_along(v0)
+integer(0)
+> for (i in seq_along(v5)) {
++     print(v5[i])
++ }
+[1] 2.718282
+[1] 2.82411
+[1] 2.929937
+[1] 3.035765
+[1] 3.141593
+> 
+> for (i in seq_along(v2)) {
++     print(v2[i])
++ }
+[1] 2.718282
+[1] 3.141593
+> 
+> for (i in seq_along(v1)) {
++     print(v1[i])
++ }
+[1] 2.718282
+> 
+> for (i in seq_along(v0)) {
++     print(v0[i])
++ }
+
+</source>
+ </div>
+ </div>
+
+;Task Password generator
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+R Password generator code
+<div class="mw-collapsible-content">
+<source lang="R">
+
+# Suggest memorizable passwords
+> # Below we use the functions:
+> ?nchar
+> ?sample
+> ?substr
+> ?paste
+> ?print
+> 
+> #define a string of  consonants ...
+> con <- "bcdfghjklmnpqrstvwxz"
+> # ... and a string of of vowels
+> vow <- "aeiouy"
+> 
+> for (i in 1:10) {  # ten sample passwords to choose from ...
++     pass = rep("", 14)  # make an empty character vector
++     for (j in 1:7) {    # seven consonant/vowel pairs to be created ...
++         k   <- sample(1:nchar(con), 1)  # pick a random index for consonants ...
++         ch  <- substr(con,k,k)          # ... get the corresponding character ...
++         idx <- (2*j)-1                  # ... compute the position (index) of where to put the consonant ...
++         pass[idx] <- ch                 # ...  and put it in the right spot
++         
++         # same thing for the vowel, but coded with fewer intermediate assignments
++         # of results to variables
++         k <- sample(1:nchar(vow), 1)
++         pass[(2*j)] <- substr(vow,k,k)
++     }
++     print( paste(pass, collapse="") )  # collapse the vector in to a string and print
++ }
+[1] "hepoxogusolucy"
+[1] "safuzysihuruno"
+[1] "hypihonysohypi"
+[1] "wedowyxubodati"
+[1] "hymovixuwasimo"
+[1] "cycypylewegety"
+[1] "qepyvalabahehy"
+[1] "muvuqegomuloxo"
+[1] "xerolamovazoxi"
+[1] "vopequryxubytu"
+
+#Boris 2019
+</source>
+ </div>
+ </div>
+[http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Control_structures Boris]
+
+;While
+
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+R While loops game
+<div class="mw-collapsible-content">
+<source lang="R">
+
+# Now before you get carried away - try this with different seeds
+> # and you'll quickly figure out that the odds of beating the game
+> # are not all that great...
+> # Let's assume we are playing high-low in a casino. You can bet
+> # high or low. You get two dollars for one if you win, nothing
+> # if you lose. If you bet "high", you lose if we roll "low"
+> # or "seven". Thus your chances of winning are 15/36 = 42%. You play
+> # the following strategy: start with 33 dollars. Bet one dollar.
+> # If you win, good. If you loose, triple your bet. Stop the game
+> # when your funds are gone (bad), or if you have more than 100
+> # dollars (good) - i.e. you have tripled the funds you risked.
+> # Also stop if you've played more than 100 rounds and start
+> # getting bored.
+> 
+> 
+> funds <- 33
+> bet <- 1         # our first bet
+> 
+> nPlays <- 0      # this counts how often we've played
+> MAXPLAYS <- 100
+> 
+> set.seed(12)
+> while (funds > 0 && funds < 100 && nPlays < MAXPLAYS) {
++     
++     bet <- min(bet, funds)  # can't bet more than we have.
++     funds <- funds - bet    # place the bet
++     a <-  sample(1:6, 1)    # roll the dice
++     b <-  sample(1:6, 1)
++     
++     # we always play "high"
++     if (a + b > 7) {        # we win :-)
++         result <- "Win!  "
++         funds <- funds + (2 * bet)
++         bet <- 1            # reset the bet to one dollar
++     } else {                # we lose :-(
++         result <- "Lose."
++         bet <- 3 * bet      # increase the bet to 3 times previous
++     }
++     print(paste("Round", nPlays, result,
++                 "Funds now:", funds,
++                 "Next bet:", bet))
++     nPlays <- nPlays + 1
++ }
+[1] "Round 0 Lose. Funds now: 32 Next bet: 3"
+[1] "Round 1 Win!   Funds now: 35 Next bet: 1"
+[1] "Round 2 Win!   Funds now: 36 Next bet: 1"
+[1] "Round 3 Lose. Funds now: 35 Next bet: 3"
+[1] "Round 4 Lose. Funds now: 32 Next bet: 9"
+[1] "Round 5 Lose. Funds now: 23 Next bet: 27"
+[1] "Round 6 Lose. Funds now: 0 Next bet: 69"
+> set.seed(NULL)
+
+# Boris 2019
+</source>
+ </div>
+ </div>
+[http://steipe.biochemistry.utoronto.ca/abc/index.php/RPR-Control_structures Boris]
+
+
+;Task
+while code
+
+
+=== Conclusion and outlook===
+
+*In this module we had to go over control structures which was very similar to other control structures in other languages 
+*In this however  there && and || along with the vectorized option make it a bit different
+
+== Notes and References ==
+<references /> 
